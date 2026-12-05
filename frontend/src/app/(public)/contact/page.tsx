@@ -1,0 +1,6 @@
+import { ContactForm } from "@/components/public/contact-form";
+import { Icon } from "@/components/ui/icon";
+
+export default function ContactPage() {
+  return <main className="public-page"><section className="public-page-hero public-page-hero--compact"><span className="section-kicker">We’d love to hear from you</span><h1>Let’s start a <em>conversation.</em></h1><p>Questions, feedback, or just want to say hello? We’re listening.</p></section><section className="contact-layout section-wrap"><aside className="contact-aside"><span className="section-kicker">A note from us</span><h2>Real people.<br /><em>Thoughtful replies.</em></h2><p>We’ll do our best to get back to you soon. For your privacy, please keep medical details out of this form.</p><div className="contact-aside__item"><span><Icon name="mail" size={18} /></span><div><small>General questions</small><strong>hello@swastholink.com</strong></div></div><div className="contact-aside__item"><span><Icon name="clock" size={18} /></span><div><small>When we’re around</small><strong>Weekdays, 9am–5pm</strong></div></div><div className="contact-aside__note"><Icon name="shield" size={17} /><span>If you need urgent medical help, contact your local emergency service.</span></div></aside><div className="contact-form-card"><ContactForm /></div></section></main>;
+}
