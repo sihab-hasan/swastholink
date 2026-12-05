@@ -141,6 +141,49 @@ export default function DashboardPage() {
         />
       </div>
 
+      <section
+        aria-label="Explore patient and hospital tools"
+        className="mt-4 grid gap-4 lg:grid-cols-[1.2fr_0.8fr]"
+      >
+        <Card className="border-primary/20 bg-primary text-primary-foreground">
+          <CardHeader>
+            <p className="text-xs font-bold tracking-widest uppercase opacity-80">For patients</p>
+            <CardTitle className="text-xl">Looking for a clinician?</CardTitle>
+            <CardDescription className="max-w-lg text-primary-foreground/80">
+              Preview a specialty suggestion and browse sample clinicians by hospital and area.
+            </CardDescription>
+          </CardHeader>
+          <CardFooter>
+            <Link
+              href="/find-doctor"
+              className={cn(buttonVariants({ variant: "secondary", size: "sm" }))}
+            >
+              Find a doctor <ArrowRight data-icon="inline-end" />
+            </Link>
+          </CardFooter>
+        </Card>
+
+        <Card className="border-border bg-muted/40">
+          <CardHeader>
+            <p className="text-xs font-bold tracking-widest text-muted-foreground uppercase">
+              For hospital teams · demo
+            </p>
+            <CardTitle className="text-xl">Hospital workspace</CardTitle>
+            <CardDescription>
+              Review a sample appointment queue and clinician roster.
+            </CardDescription>
+          </CardHeader>
+          <CardFooter>
+            <Link
+              href="/hospital"
+              className={cn(buttonVariants({ variant: "outline", size: "sm" }))}
+            >
+              Open hospital portal <ArrowRight data-icon="inline-end" />
+            </Link>
+          </CardFooter>
+        </Card>
+      </section>
+
       <div className="mt-4 grid gap-4 lg:grid-cols-3">
         <Card className="border-primary/20 bg-primary text-primary-foreground lg:col-span-2">
           <CardHeader>

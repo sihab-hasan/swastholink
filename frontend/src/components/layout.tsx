@@ -6,7 +6,7 @@ import { useEffect, useState } from "react";
 import {
   LayoutDashboard, User, FileText, Pill, FlaskConical, CalendarDays, Clock,
   History, Users, Sparkles, BarChart3, Siren, Settings, LogOut, Bell, Menu,
-  ChevronDown, ShieldCheck, ArrowRight, BellOff,
+  ChevronDown, ArrowRight, BellOff, Stethoscope,
 } from "lucide-react";
 import { getCurrentUser, getNotifications, logout as apiLogout, markAllNotificationsRead } from "@/lib/api";
 import { Logo } from "@/components/logo";
@@ -49,6 +49,7 @@ import {
   TooltipTrigger,
 } from "@/components/ui";
 import { ModeToggle } from "@/components/mode-toggle";
+import { Reveal } from "@/components/reveal";
 
 export const NAV = [
   { href: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
@@ -57,6 +58,7 @@ export const NAV = [
   { href: "/prescriptions", label: "Prescriptions", icon: Pill },
   { href: "/lab-reports", label: "Lab Reports", icon: FlaskConical },
   { href: "/appointments", label: "Appointments", icon: CalendarDays },
+  { href: "/find-doctor", label: "Find a doctor", icon: Stethoscope },
   { href: "/medications", label: "Medications", icon: Clock },
   { href: "/health-timeline", label: "Health Timeline", icon: History },
   { href: "/family-health", label: "Family Health", icon: Users },
@@ -75,16 +77,18 @@ function initialsOf(name: string) {
 /* ── Public chrome ──────────────────────────────────────── */
 
 const PUBLIC_LINKS = [
-  { href: "/#solution", label: "Product" },
+  { href: "/#product", label: "Product" },
   { href: "/#how-it-works", label: "How it works" },
+  { href: "/find-doctor", label: "Find a doctor" },
   { href: "/#faq", label: "FAQ" },
   { href: "/contact", label: "Contact" },
+  { href: "/hospital", label: "For hospitals" },
 ];
 
 export function PublicHeader() {
   return (
-    <header className="sticky top-0 z-40 border-b bg-background/90 backdrop-blur">
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+    <header className="public-header sticky top-0 z-40 border-b">
+      <div className="public-header__inner mx-auto flex max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         <Logo />
         <nav className="hidden items-center gap-7 lg:flex" aria-label="Public">
           {PUBLIC_LINKS.map((l) => (
@@ -163,19 +167,16 @@ export function PublicHeader() {
 
 export function PublicFooter() {
   return (
-    <footer className="border-t bg-card">
-      <div className="mx-auto grid max-w-7xl gap-10 px-4 py-12 sm:px-6 md:grid-cols-4 lg:px-8">
-        <div>
+    <footer className="public-footer border-t">
+      <Reveal className="mx-auto grid max-w-7xl gap-10 px-4 py-12 sm:px-6 md:grid-cols-4 lg:px-8" stagger>
+        <div data-reveal-item>
           <Logo />
           <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
-            Health, connected. Your care, simplified. A unified personal health
-            platform for records, prescriptions, labs, and AI-assisted understanding.
-          </p>
-          <p className="mt-4 flex items-center gap-2 text-xs font-medium text-success">
-            <ShieldCheck className="size-4" /> Private by design. Demo data only.
+            Keep visit notes, lab results and current medicines together before
+            your next appointment.
           </p>
         </div>
-        <div>
+        <div data-reveal-item>
           <h4 className="text-sm font-semibold text-foreground">Product</h4>
           <ul className="mt-3 space-y-2 text-sm text-muted-foreground">
             <li><Link href="/about" className="hover:text-primary">About SwasthoLink</Link></li>
@@ -184,16 +185,17 @@ export function PublicFooter() {
             <li><Link href="/register" className="hover:text-primary">Create account</Link></li>
           </ul>
         </div>
-        <div>
+        <div data-reveal-item>
           <h4 className="text-sm font-semibold text-foreground">Platform</h4>
           <ul className="mt-3 space-y-2 text-sm text-muted-foreground">
             <li><Link href="/dashboard" className="hover:text-primary">Dashboard</Link></li>
             <li><Link href="/ai-assistant" className="hover:text-primary">AI Assistant</Link></li>
+            <li><Link href="/hospital" className="hover:text-primary">Hospital portal</Link></li>
             <li><Link href="/emergency" className="hover:text-primary">Emergency info</Link></li>
             <li><Link href="/health-insights" className="hover:text-primary">Health insights</Link></li>
           </ul>
         </div>
-        <div>
+        <div data-reveal-item>
           <h4 className="text-sm font-semibold text-foreground">Safety</h4>
           <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
             SwasthoLink supports understanding and organization. It does not diagnose
@@ -201,11 +203,11 @@ export function PublicFooter() {
             emergency number.
           </p>
         </div>
-      </div>
+      </Reveal>
       <Separator />
-      <div className="py-5 text-center text-xs text-muted-foreground">
-        © {new Date().getFullYear()} SwasthoLink — Demo experience with fictional data. Not for clinical use.
-      </div>
+      <Reveal className="py-5 text-center text-xs text-muted-foreground" delay={100}>
+        © {new Date().getFullYear()} SwasthoLink
+      </Reveal>
     </footer>
   );
 }
