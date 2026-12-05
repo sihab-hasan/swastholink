@@ -6,6 +6,8 @@
 
 A unified personal health platform for medical records, prescriptions, lab
 reports, medications, appointments, and AI-assisted understanding.
+Patients can browse clinician suggestions, while hospital teams use a
+separate workspace for appointment queues and clinician rosters.
 
 `Aethermind 2026` · UN SDG 3 — Good Health & Well-Being
 
@@ -106,11 +108,11 @@ safe, effective, quality healthcare):
 
 ## Technical Implementation
 
-**Phase 1 — frontend prototype** (this repository). 20 screens, fully
-interactive, deployed.
+**Phase 1 — frontend prototype** (this repository), with patient and hospital
+workspaces.
 
 - **Next.js 16** (App Router) · **React 19** · **TypeScript**
-- **pnpm workspace + Turborepo** — `apps/*` today; `services/*` and `packages/*` reserved for Phase 2
+- **pnpm workspace + Turborepo** — `frontend/` today; `services/*` and `packages/*` reserved for Phase 2
 - **Tailwind CSS v4** — oklch healthcare-green design tokens, full light/dark
 - **shadcn/ui** (base-vega, Base UI primitives) — 32 components
 - **Lucide** icons · **next-themes** for light / dark / system
@@ -138,7 +140,8 @@ interactive, deployed.
 |---|---|
 | Public | `/` · `/about` · `/contact` · `/faq` |
 | Auth | `/login` · `/register` · `/forgot-password` |
-| Patient | `/dashboard` · `/health-profile` · `/medical-records` · `/prescriptions` · `/lab-reports` · `/appointments` · `/medications` · `/health-timeline` · `/family-health` · `/ai-assistant` · `/health-insights` · `/emergency` · `/settings` |
+| Patient | `/dashboard` · `/health-profile` · `/medical-records` · `/prescriptions` · `/lab-reports` · `/appointments` · `/find-doctor` · `/medications` · `/health-timeline` · `/family-health` · `/ai-assistant` · `/health-insights` · `/emergency` · `/settings` |
+| Hospital workspace | `/hospital` · `/hospital/appointments` · `/hospital/clinicians` |
 
 ## Running locally
 
@@ -147,7 +150,7 @@ in the root `package.json`).
 
 ```bash
 pnpm install       # installs all workspace packages
-pnpm dev           # runs apps/web → http://localhost:3000
+pnpm dev           # runs frontend → http://localhost:3000
 ```
 
 Task orchestation is handled by **Turborepo**:
@@ -172,18 +175,12 @@ pnpm turbo build --filter=swastholink-web
 
 ```
 swastholink/                    # pnpm workspace
-├── apps/
-│   └── web/                    # swastholink-web — Next.js frontend
-│       └── src/
-│           ├── app/
-│           │   ├── (public)/   # landing, about, contact, faq
-│           │   ├── (auth)/     # login, register, forgot-password
-│           │   ├── (patient)/  # 13 patient screens
-│           │   └── api/health/ # healthcheck only
-│           ├── components/     # ui/, marketing/, logo, theme
-│           ├── data/mock.ts    # fictional patient dataset
-│           ├── lib/api.ts      # abstracted data layer ← Phase 2 hook
-│           └── types/
+├── frontend/                   # swastholink-web — Next.js frontend
+│   └── src/
+│       ├── app/                # public, auth, patient, hospital, API routes
+│       ├── components/         # UI, marketing, reveal, portal shells
+│       ├── data/               # fictional patient, clinician, and queue data
+│       └── lib/api.ts          # abstracted data layer ← Phase 2 hook
 ├── services/                   # reserved — future backend (empty)
 └── packages/                   # reserved — future shared code (empty)
 ```

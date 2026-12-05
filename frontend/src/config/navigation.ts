@@ -1,4 +1,4 @@
-import { LayoutDashboard, User, FileText, Pill, FlaskConical, CalendarDays, Clock, History, Users, Sparkles, BarChart3, Siren, Settings } from "lucide-react";
+import { LayoutDashboard, User, FileText, Pill, FlaskConical, CalendarDays, Clock, History, Users, Sparkles, BarChart3, Siren, Settings, Stethoscope } from "lucide-react";
 
 export const NAV_ITEMS = [
   { href: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
@@ -7,6 +7,7 @@ export const NAV_ITEMS = [
   { href: "/prescriptions", label: "Prescriptions", icon: Pill },
   { href: "/lab-reports", label: "Lab Reports", icon: FlaskConical },
   { href: "/appointments", label: "Appointments", icon: CalendarDays },
+  { href: "/find-doctor", label: "Find a doctor", icon: Stethoscope },
   { href: "/medications", label: "Medications", icon: Clock },
   { href: "/health-timeline", label: "Health Timeline", icon: History },
   { href: "/family-health", label: "Family Health", icon: Users },

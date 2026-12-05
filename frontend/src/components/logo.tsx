@@ -49,7 +49,7 @@ export function Logo({
         </span>
         {tagline && (
           <span className={cn("block font-medium tracking-[0.14em] text-muted-foreground uppercase", s.tag)}>
-            Health, connected
+            Records · medicines · visits
           </span>
         )}
       </span>

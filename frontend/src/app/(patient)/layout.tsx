@@ -16,6 +16,7 @@ const TITLES: Record<string, string> = {
   "/health-insights": "Health Insights",
   "/emergency": "Emergency Information",
   "/settings": "Settings",
+  "/find-doctor": "Find a doctor",
 };
 
 export default function PatientLayout({ children }: { children: React.ReactNode }) {
