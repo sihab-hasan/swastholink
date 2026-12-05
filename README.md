@@ -58,7 +58,7 @@ swastholink/
 ## Getting started
 
 ```bash
-cd swastholink/apps/web
+cd apps/web
 npm install
 npm run dev        # http://localhost:3000
 ```
