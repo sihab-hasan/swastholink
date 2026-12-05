@@ -110,6 +110,7 @@ safe, effective, quality healthcare):
 interactive, deployed.
 
 - **Next.js 16** (App Router) · **React 19** · **TypeScript**
+- **pnpm workspace + Turborepo** — `apps/*` today; `services/*` and `packages/*` reserved for Phase 2
 - **Tailwind CSS v4** — oklch healthcare-green design tokens, full light/dark
 - **shadcn/ui** (base-vega, Base UI primitives) — 32 components
 - **Lucide** icons · **next-themes** for light / dark / system
@@ -141,16 +142,27 @@ interactive, deployed.
 
 ## Running locally
 
-```bash
-cd apps/web
-npm install
-npm run dev        # http://localhost:3000
-```
+**Prerequisites:** Node ≥ 20 and [pnpm](https://pnpm.io) (see `packageManager`
+in the root `package.json`).
 
 ```bash
-npm run build      # production build
-npm run typecheck  # tsc --noEmit
-npm run lint       # eslint
+pnpm install       # installs all workspace packages
+pnpm dev           # runs apps/web → http://localhost:3000
+```
+
+Task orchestation is handled by **Turborepo**:
+
+```bash
+pnpm build         # production build (cached)
+pnpm typecheck     # tsc --noEmit across the workspace
+pnpm lint          # eslint across the workspace
+pnpm clean         # removes build caches + node_modules
+```
+
+Or target a single package:
+
+```bash
+pnpm turbo build --filter=swastholink-web
 ```
 
 **Demo access** — `demo@swastholink.com` / `demo1234`
@@ -159,21 +171,21 @@ npm run lint       # eslint
 ## Project structure
 
 ```
-apps/web/
-├── public/
-└── src/
-    ├── app/
-    │   ├── (public)/      # landing, about, contact, faq
-    │   ├── (auth)/        # login, register, forgot-password
-    │   ├── (patient)/     # 13 patient screens
-    │   └── api/health/    # healthcheck only
-    ├── components/
-    │   ├── ui/            # shadcn/ui primitives
-    │   ├── marketing/     # landing sections
-    │   └── logo.tsx, theme-provider.tsx, mode-toggle.tsx
-    ├── data/mock.ts       # fictional patient dataset
-    ├── lib/api.ts         # abstracted data layer ← Phase 2 hook
-    └── types/             # shared domain types
+swastholink/                    # pnpm workspace
+├── apps/
+│   └── web/                    # swastholink-web — Next.js frontend
+│       └── src/
+│           ├── app/
+│           │   ├── (public)/   # landing, about, contact, faq
+│           │   ├── (auth)/     # login, register, forgot-password
+│           │   ├── (patient)/  # 13 patient screens
+│           │   └── api/health/ # healthcheck only
+│           ├── components/     # ui/, marketing/, logo, theme
+│           ├── data/mock.ts    # fictional patient dataset
+│           ├── lib/api.ts      # abstracted data layer ← Phase 2 hook
+│           └── types/
+├── services/                   # reserved — future backend (empty)
+└── packages/                   # reserved — future shared code (empty)
 ```
 
 ## Safety statement
