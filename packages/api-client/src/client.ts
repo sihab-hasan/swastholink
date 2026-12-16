@@ -63,6 +63,12 @@ import { createCareTransitionsEndpoints } from "./endpoints/care-delivery/care-t
 import { createDiagnosticsTestsEndpoints } from "./endpoints/diagnostics/tests"
 import { createDiagnosticsOrdersEndpoints } from "./endpoints/diagnostics/orders"
 import { createDiagnosticsResultsEndpoints } from "./endpoints/diagnostics/results"
+import { createDiagnosticsSpecimensEndpoints } from "./endpoints/diagnostics/specimens"
+import { createDiagnosticsLaboratoryEndpoints } from "./endpoints/diagnostics/laboratory"
+import { createDiagnosticsImagingEndpoints } from "./endpoints/diagnostics/imaging"
+import { createDiagnosticsProcessingEndpoints } from "./endpoints/diagnostics/processing"
+import { createDiagnosticsReportsEndpoints } from "./endpoints/diagnostics/reports"
+import { createDiagnosticsQualityEndpoints } from "./endpoints/diagnostics/quality"
 import { createMedicationPrescriptionsEndpoints } from "./endpoints/medication-management/prescriptions"
 import { createMedicationCatalogEndpoints } from "./endpoints/medication-management/catalog"
 import { createMedicationDispensingEndpoints } from "./endpoints/medication-management/dispensing"
@@ -220,6 +226,12 @@ export function createClient(config: ApiClientConfig) {
       tests: createDiagnosticsTestsEndpoints(transport),
       orders: createDiagnosticsOrdersEndpoints(transport),
       results: createDiagnosticsResultsEndpoints(transport),
+      specimens: createDiagnosticsSpecimensEndpoints(transport),
+      laboratory: createDiagnosticsLaboratoryEndpoints(transport),
+      imaging: createDiagnosticsImagingEndpoints(transport),
+      processing: createDiagnosticsProcessingEndpoints(transport),
+      reports: createDiagnosticsReportsEndpoints(transport),
+      quality: createDiagnosticsQualityEndpoints(transport),
     },
     medicationManagement: {
       prescriptions: createMedicationPrescriptionsEndpoints(transport),
