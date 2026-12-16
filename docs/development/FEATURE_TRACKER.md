@@ -21,13 +21,13 @@ Nothing is marked Done yet.
 
 | Area                                | Now | Full v1.0 | Left |
 | ----------------------------------- | --- | --------- | ---- |
-| Business API operations served      | 440 | 1055      | 615  |
-| Modules with every operation served | 82  | 215       | 133  |
+| Business API operations served      | 461 | 1055      | 594  |
+| Modules with every operation served | 86  | 215       | 129  |
 | Page files that exist               | 465 | 465       | 0    |
 | Pages connected to real data        | 78  | 465       | 387  |
 | AI service operations enabled       | 0   | 18        | 18   |
 
-Every module has a folder, but 125 of the 215 are still [planned module folders](DEVELOPMENT_GUIDE.md#planned-module-folders) and are not progress.
+Every module has a folder, but 121 of the 215 are still [planned module folders](DEVELOPMENT_GUIDE.md#planned-module-folders) and are not progress.
 
 Some pages are static or only link to others, so not all 465 need real data. `Platform/Participation` and `Platform/Security` have no active operation of their own.
 
@@ -434,11 +434,11 @@ Issues: 10: [#58](https://github.com/sihab-hasan/swastholink/issues/58), [#59](h
 
 | Number | Feature         | Domain        | API | Status      | Build first |
 | ------ | --------------- | ------------- | --- | ----------- | ----------- |
-| 157    | Product Catalog | `SupplyChain` | 0/4 | Not started | -           |
+| 157    | Product Catalog | `SupplyChain` | 4/4 | API only    | -           |
 | 158    | Suppliers       | `SupplyChain` | 0/6 | Not started | -           |
-| 159    | Warehouses      | `SupplyChain` | 0/4 | Not started | -           |
-| 160    | Batches         | `SupplyChain` | 0/5 | Not started | 157         |
-| 161    | Inventory       | `SupplyChain` | 0/8 | Not started | 160, 159    |
+| 159    | Warehouses      | `SupplyChain` | 4/4 | API only    | -           |
+| 160    | Batches         | `SupplyChain` | 5/5 | API only    | 157         |
+| 161    | Inventory       | `SupplyChain` | 8/8 | API only    | 160, 159    |
 | 162    | Requisitions    | `SupplyChain` | 0/7 | Not started | 157         |
 | 163    | Procurement     | `SupplyChain` | 0/5 | Not started | 158, 162    |
 | 164    | Purchase Orders | `SupplyChain` | 0/6 | Not started | 163         |

@@ -2354,7 +2354,7 @@ State: in the code today. Imported from the DGDA list. `release` shows which imp
 
 #### `medication_dispenses` — MedicationDispensing
 
-State: in the code today. The item is empty only for medicine sold without a prescription, which the service refuses for antibiotics and controlled medicine. The total given may not pass what was prescribed. `stock_movement_id` and `batch_id` wait for the stock tables.
+State: in the code today. The item is empty only for medicine sold without a prescription, which the service refuses for antibiotics and controlled medicine. The total given may not pass what was prescribed. `stock_movement_id` and `batch_id` are empty when the medicine was not taken from stock.
 
 | Column                 | Type            | Nullable | Reference / rule                                        |
 | ---------------------- | --------------- | -------- | ------------------------------------------------------- |
@@ -2375,7 +2375,7 @@ State: in the code today. The item is empty only for medicine sold without a pre
 **Constraints / indexes:**
 
 - Unique (workspace_id, idempotency_key)
-- Check: `quantity > 0`
+- Check: quantity > 0
 - Index: (batch_id), (dispensed_by), (medication_id), (patient_id), (prescription_item_id), (stock_movement_id)
 
 #### `medication_administrations` — MedicationAdministration
@@ -4237,7 +4237,7 @@ State: designed, no migration yet.
 
 #### `products` — ProductCatalog
 
-State: designed, no migration yet. An empty workspace means the shared catalogue.
+State: in the code today. An empty workspace means the shared catalogue. The unit, category and medicine are fixed once the product has a batch.
 
 | Column                | Type           | Nullable | Reference / rule                                                   |
 | --------------------- | -------------- | -------- | ------------------------------------------------------------------ |
@@ -4255,12 +4255,12 @@ State: designed, no migration yet. An empty workspace means the shared catalogue
 **Constraints / indexes:**
 
 - Unique (workspace_id, code), empty values count as equal
-- Check: `category <> 'medicine' or requires_batch`
+- Check: category <> 'medicine' or requires_batch
 - Index: (medication_id)
 
 #### `warehouses` — Warehouses
 
-State: designed, no migration yet.
+State: in the code today.
 
 | Column           | Type           | Nullable | Reference / rule                                        |
 | ---------------- | -------------- | -------- | ------------------------------------------------------- |
@@ -4279,7 +4279,7 @@ State: designed, no migration yet.
 
 #### `product_batches` — Batches
 
-State: designed, no migration yet.
+State: in the code today. `expired` is not set by anything: the date decides.
 
 | Column            | Type           | Nullable | Reference / rule                                          |
 | ----------------- | -------------- | -------- | --------------------------------------------------------- |
@@ -4294,12 +4294,12 @@ State: designed, no migration yet.
 **Constraints / indexes:**
 
 - Unique (product_id, lot_number, manufacturer), empty values count as equal
-- Check: `expires_on > manufactured_on`
+- Check: expires_on > manufactured_on
 - Index: (expires_on)
 
 #### `stock_movements` — Inventory
 
-State: designed, no migration yet. The true history of stock. A mistake is corrected with a new movement.
+State: in the code today. The true history of stock. A mistake is corrected with a new movement.
 
 | Column            | Type            | Nullable | Reference / rule                                                                                                  |
 | ----------------- | --------------- | -------- | ----------------------------------------------------------------------------------------------------------------- |
@@ -4317,10 +4317,11 @@ State: designed, no migration yet. The true history of stock. A mistake is corre
 **Constraints / indexes:**
 
 - Unique (warehouse_id, idempotency_key)
-- Check: `quantity_delta <> 0`
-- Check: `movement_type not in ('adjustment','disposal') or reason_code is not null`
+- Check: quantity_delta <> 0
+- Check: movement_type not in ('adjustment','disposal') or reason_code is not null
 - Index: (batch_id, occurred_at), (moved_by)
-- Each new row updates `stock_balances`; a recalled, blocked or expired batch cannot be dispensed or distributed
+- Each new row updates `stock_balances`
+- the service refuses to receive or dispense a recalled, blocked or expired batch
 - Append only: the database refuses changes and deletion
 
 #### `suppliers` — Suppliers
@@ -4608,7 +4609,7 @@ State: designed, no migration yet. A recall blocks the batch at once. Patients w
 
 #### `stock_balances` — Inventory
 
-State: designed, no migration yet. Kept by the database from `stock_movements`; the application never writes it. It stops two sales taking the last item.
+State: in the code today. Kept by the database from `stock_movements`; the application never writes it. It stops two sales taking the last item.
 
 | Column         | Type            | Nullable | Reference / rule          |
 | -------------- | --------------- | -------- | ------------------------- |
@@ -4619,12 +4620,12 @@ State: designed, no migration yet. Kept by the database from `stock_movements`; 
 **Constraints / indexes:**
 
 - Unique (warehouse_id, batch_id)
-- Check: `quantity >= 0`
+- Check: quantity >= 0
 - Index: (batch_id)
 
 #### `stock_counts` — Inventory
 
-State: designed, no migration yet.
+State: in the code today. Two open counts would correct the same difference twice.
 
 | Column         | Type          | Nullable | Reference / rule                                        |
 | -------------- | ------------- | -------- | ------------------------------------------------------- |
@@ -4637,12 +4638,13 @@ State: designed, no migration yet.
 
 **Constraints / indexes:**
 
-- Check: `approved_by <> counted_by and (status <> 'approved' or approved_by is not null)`
+- Check: approved_by <> counted_by and (status <> 'approved' or approved_by is not null)
 - Index: (approved_by), (counted_by), (warehouse_id)
+- Unique (warehouse_id) when status in ('draft','submitted')
 
 #### `stock_count_items` — Inventory
 
-State: designed, no migration yet.
+State: in the code today.
 
 | Column              | Type            | Nullable | Reference / rule          |
 | ------------------- | --------------- | -------- | ------------------------- |
@@ -4655,7 +4657,7 @@ State: designed, no migration yet.
 **Constraints / indexes:**
 
 - Unique (count_id, batch_id)
-- Check: `counted_quantity >= 0`
+- Check: counted_quantity >= 0
 - Index: (batch_id), (movement_id)
 
 ### Interoperability

@@ -1,5 +1,13 @@
 # Product implementation and release status
 
+## Stock APIs, 17 December 2026
+
+Four modules of `SupplyChain` are served with typed client calls: products, warehouses, batches and inventory with stock counts (21 operations). Dispensing can now take medicine from a batch, and puts it back when the entry was wrong. The rules are in the [contracts](../api/API_CONTRACTS.md#stock).
+
+**No tests were added to the repository for these operations; the owner set them aside.** A temporary script, not kept, called every new route as allowed and refused users on SQLite and on a disposable PostgreSQL 16 database. The migration was applied, rolled back and applied again there. No shared or hosted database was changed.
+
+Not built or not checked: lasting tests, two people taking the last item at the same moment, pages, a browser check, the restricted database role, and review by a pharmacist. Nobody is warned about low or expiring stock. Suppliers, purchasing, transfers, distribution, returns and recalls (wave 3) are not built, so nothing can recall a batch yet.
+
 ## Diagnostic work APIs, 17 December 2026
 
 Six modules of `Diagnostics` are served with typed client calls: samples, laboratory work, imaging, processing events, quality reviews and finished reports (28 operations). Orders can now name tests from the catalogue and another workspace to perform them; the old short form still works. The rules are in the [contracts](../api/API_CONTRACTS.md#diagnostic-work).
@@ -14,7 +22,7 @@ Six modules of `MedicationManagement` and `MedicationSupport` of `CareDelivery` 
 
 **No tests were added to the repository for these operations; the owner set them aside.** A temporary script, not kept, called every new route as allowed and refused users on SQLite and on a disposable PostgreSQL 16 database. The migration was applied, rolled back and applied again there. No shared or hosted database was changed.
 
-Not built or not checked: lasting tests, pages, a browser check, the restricted database role, and review of the rules by a doctor and a pharmacist. The medicine list is empty until someone adds entries; there is no import. Dispensing does not change stock, because the stock tables do not exist. There is no automatic check for allergies or interactions.
+Not built or not checked: lasting tests, pages, a browser check, the restricted database role, and review of the rules by a doctor and a pharmacist. The medicine list is empty until someone adds entries; there is no import. Dispensing can take the medicine from [stock](../api/API_CONTRACTS.md#stock). There is no automatic check for allergies or interactions.
 
 ## Care delivery APIs, 17 December 2026
 

@@ -152,6 +152,18 @@ enum AuditAction: string
     case CareProgramCreate = 'care_program.create';
     case CareProgramActivate = 'care_program.activate';
     case CareProgramClose = 'care_program.close';
+    case ProductCreate = 'product.create';
+    case ProductUpdate = 'product.update';
+    case WarehouseCreate = 'warehouse.create';
+    case WarehouseUpdate = 'warehouse.update';
+    case ProductBatchCreate = 'product_batch.create';
+    case ProductBatchQuarantine = 'product_batch.quarantine';
+    case ProductBatchRelease = 'product_batch.release';
+    case StockMovementCreate = 'stock_movement.create';
+    case StockCountCreate = 'stock_count.create';
+    case StockCountSubmit = 'stock_count.submit';
+    case StockCountApprove = 'stock_count.approve';
+    case StockCountCancel = 'stock_count.cancel';
     case RetentionRuleActivate = 'retention_rule.activate';
     case RetentionRuleRetire = 'retention_rule.retire';
 
@@ -204,6 +216,11 @@ enum AuditAction: string
             self::DataSubjectRequestCreate => 'data_subject_request',
             self::MedicationCreate, self::MedicationUpdate => 'medication',
             self::CareProgramCreate, self::CareProgramActivate, self::CareProgramClose => 'care_program',
+            self::ProductCreate, self::ProductUpdate => 'product',
+            self::WarehouseCreate, self::WarehouseUpdate => 'warehouse',
+            self::ProductBatchCreate, self::ProductBatchQuarantine, self::ProductBatchRelease => 'product_batch',
+            self::StockMovementCreate => 'stock_movement',
+            self::StockCountCreate, self::StockCountSubmit, self::StockCountApprove, self::StockCountCancel => 'stock_count',
             self::RetentionRuleActivate, self::RetentionRuleRetire => 'retention_rule',
             default => 'user',
         };

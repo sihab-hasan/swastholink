@@ -76,6 +76,10 @@ import { createMedicationAdministrationEndpoints } from "./endpoints/medication-
 import { createMedicationReconciliationEndpoints } from "./endpoints/medication-management/reconciliation"
 import { createMedicationSafetyEndpoints } from "./endpoints/medication-management/safety"
 import { createMedicationRefillsEndpoints } from "./endpoints/medication-management/refills"
+import { createSupplyProductsEndpoints } from "./endpoints/supply-chain/products"
+import { createSupplyWarehousesEndpoints } from "./endpoints/supply-chain/warehouses"
+import { createSupplyBatchesEndpoints } from "./endpoints/supply-chain/batches"
+import { createSupplyInventoryEndpoints } from "./endpoints/supply-chain/inventory"
 import { createCareMedicationSupportEndpoints } from "./endpoints/care-delivery/medication-support"
 import { createHealthcareDiscoveryEndpoints } from "./endpoints/healthcare-access/discovery"
 import { createHealthcareServicesEndpoints } from "./endpoints/healthcare-access/services"
@@ -241,6 +245,12 @@ export function createClient(config: ApiClientConfig) {
       reconciliation: createMedicationReconciliationEndpoints(transport),
       safety: createMedicationSafetyEndpoints(transport),
       refills: createMedicationRefillsEndpoints(transport),
+    },
+    supplyChain: {
+      products: createSupplyProductsEndpoints(transport),
+      warehouses: createSupplyWarehousesEndpoints(transport),
+      batches: createSupplyBatchesEndpoints(transport),
+      inventory: createSupplyInventoryEndpoints(transport),
     },
     healthcareAccess: {
       discovery: createHealthcareDiscoveryEndpoints(transport),

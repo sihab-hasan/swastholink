@@ -5972,7 +5972,7 @@
     ],
     "common_columns": ["id", "created_at", "updated_at"],
     "constraints": "Unique (workspace_id, idempotency_key); Check: quantity > 0; Index: (batch_id), (dispensed_by), (medication_id), (patient_id), (prescription_item_id), (stock_movement_id)",
-    "notes": "The item is empty only for medicine sold without a prescription, which the service refuses for antibiotics and controlled medicine. The total given may not pass what was prescribed. `stock_movement_id` and `batch_id` wait for the stock tables.",
+    "notes": "The item is empty only for medicine sold without a prescription, which the service refuses for antibiotics and controlled medicine. The total given may not pass what was prescribed. `stock_movement_id` and `batch_id` are empty when the medicine was not taken from stock.",
     "status": "IMPLEMENTED"
   },
   {
@@ -11150,8 +11150,8 @@
     ],
     "common_columns": ["id", "created_at", "updated_at"],
     "constraints": "Unique (workspace_id, code), empty values count as equal; Check: category <> 'medicine' or requires_batch; Index: (medication_id)",
-    "notes": "An empty workspace means the shared catalogue.",
-    "status": "DESIGNED_REQUIRES_MIGRATION_REVIEW"
+    "notes": "An empty workspace means the shared catalogue. The unit, category and medicine are fixed once the product has a batch.",
+    "status": "IMPLEMENTED"
   },
   {
     "id": "SL-DB-160",
@@ -11205,7 +11205,7 @@
     "common_columns": ["id", "created_at", "updated_at"],
     "constraints": "Unique (workspace_id, code); Index: (facility_id)",
     "notes": "",
-    "status": "DESIGNED_REQUIRES_MIGRATION_REVIEW"
+    "status": "IMPLEMENTED"
   },
   {
     "id": "SL-DB-161",
@@ -11258,8 +11258,8 @@
     ],
     "common_columns": ["id", "created_at", "updated_at"],
     "constraints": "Unique (product_id, lot_number, manufacturer), empty values count as equal; Check: expires_on > manufactured_on; Index: (expires_on)",
-    "notes": "",
-    "status": "DESIGNED_REQUIRES_MIGRATION_REVIEW"
+    "notes": "`expired` is not set by anything: the date decides.",
+    "status": "IMPLEMENTED"
   },
   {
     "id": "SL-DB-162",
@@ -11329,9 +11329,9 @@
       }
     ],
     "common_columns": ["id", "created_at"],
-    "constraints": "Unique (warehouse_id, idempotency_key); Check: quantity_delta <> 0; Check: movement_type not in ('adjustment','disposal') or reason_code is not null; Index: (batch_id, occurred_at), (moved_by); Each new row updates `stock_balances`; a recalled, blocked or expired batch cannot be dispensed or distributed; Append only: the database refuses changes and deletion",
+    "constraints": "Unique (warehouse_id, idempotency_key); Check: quantity_delta <> 0; Check: movement_type not in ('adjustment','disposal') or reason_code is not null; Index: (batch_id, occurred_at), (moved_by); Each new row updates `stock_balances`; the service refuses to receive or dispense a recalled, blocked or expired batch; Append only: the database refuses changes and deletion",
     "notes": "The true history of stock. A mistake is corrected with a new movement.",
-    "status": "DESIGNED_REQUIRES_MIGRATION_REVIEW"
+    "status": "IMPLEMENTED"
   },
   {
     "id": "SL-DB-163",
@@ -12159,7 +12159,7 @@
     "common_columns": ["id", "created_at", "updated_at"],
     "constraints": "Unique (warehouse_id, batch_id); Check: quantity >= 0; Index: (batch_id)",
     "notes": "Kept by the database from `stock_movements`; the application never writes it. It stops two sales taking the last item.",
-    "status": "DESIGNED_REQUIRES_MIGRATION_REVIEW"
+    "status": "IMPLEMENTED"
   },
   {
     "id": "SL-DB-273",
@@ -12205,9 +12205,9 @@
       }
     ],
     "common_columns": ["id", "created_at", "updated_at"],
-    "constraints": "Check: approved_by <> counted_by and (status <> 'approved' or approved_by is not null); Index: (approved_by), (counted_by), (warehouse_id)",
-    "notes": "",
-    "status": "DESIGNED_REQUIRES_MIGRATION_REVIEW"
+    "constraints": "Check: approved_by <> counted_by and (status <> 'approved' or approved_by is not null); Index: (approved_by), (counted_by), (warehouse_id); Unique (warehouse_id) when status in ('draft','submitted')",
+    "notes": "Two open counts would correct the same difference twice.",
+    "status": "IMPLEMENTED"
   },
   {
     "id": "SL-DB-274",
@@ -12249,7 +12249,7 @@
     "common_columns": ["id", "created_at", "updated_at"],
     "constraints": "Unique (count_id, batch_id); Check: counted_quantity >= 0; Index: (batch_id), (movement_id)",
     "notes": "",
-    "status": "DESIGNED_REQUIRES_MIGRATION_REVIEW"
+    "status": "IMPLEMENTED"
   },
   {
     "id": "SL-DB-177",
