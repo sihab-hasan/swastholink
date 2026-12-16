@@ -14,7 +14,7 @@ const formatDate = new Intl.DateTimeFormat("en-GB", {
 export async function HealthTimelineList({ page }: { readonly page: number }) {
   try {
     const result = await getTimeline(page)
-    if (!result) return <EmptyState icon="file-text" title="No active patient profile" />
+    if (!result) return <EmptyState icon="file-text" title="No active patient profile" description="Your health timeline will be available when you have an active patient profile." />
 
     const { data, meta } = result
     const pages = Math.max(1, Math.ceil(meta.total / meta.perPage))
@@ -42,7 +42,7 @@ export async function HealthTimelineList({ page }: { readonly page: number }) {
               </li>
             ))}
           </ol>
-        ) : <EmptyState icon="file-text" title="No timeline entries on this page" />}
+        ) : <EmptyState icon="file-text" title="No timeline entries on this page" description="Health events will appear here as records are added." />}
         {page > 1 || pages > 1 ? (
           <nav aria-label="Timeline pages" className="flex flex-wrap items-center gap-3">
             {page > 1 ? <Link href={routes.health.timeline + "?page=" + (page - 1)} className={buttonVariants({ variant: "outline", size: "sm" })}>Previous</Link> : null}

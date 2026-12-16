@@ -11,7 +11,7 @@ const date = new Intl.DateTimeFormat("en-GB", {
 export async function HealthPassportContent() {
   try {
     const result = await getPassport()
-    if (!result) return <EmptyState icon="file-text" title="No active patient profile" />
+    if (!result) return <EmptyState icon="file-text" title="No active patient profile" description="Your health passport will be available when you have an active patient profile." />
 
     const { patientId, passport } = result
     return (
@@ -22,7 +22,7 @@ export async function HealthPassportContent() {
             {passport.outdated ? <Alert><AlertDescription>Your records have changed since this passport was generated.</AlertDescription></Alert> : null}
             <HealthSectionCards sections={passport.sections} />
           </>
-        ) : <EmptyState icon="file-text" title="No health passport yet" />}
+        ) : <EmptyState icon="file-text" title="No health passport yet" description="Generate a passport from your available health records." />}
         <GeneratePassportForm patientId={patientId} />
       </div>
     )
