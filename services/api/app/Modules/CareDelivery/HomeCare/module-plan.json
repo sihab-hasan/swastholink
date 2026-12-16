@@ -1,10 +1,11 @@
 {
   "domain": "CareDelivery",
   "module": "HomeCare",
-  "publicApiStatus": "planned",
+  "publicApiStatus": "served",
   "existingPhpFiles": [
     "Actions/CreateHomeCarePlan.php",
     "Controllers/HomeCarePlanController.php",
+    "Enums/HomeCarePlanStatus.php",
     "Models/HomeCarePlan.php",
     "Policies/HomeCarePlanPolicy.php",
     "Queries/HomeCarePlanQuery.php",

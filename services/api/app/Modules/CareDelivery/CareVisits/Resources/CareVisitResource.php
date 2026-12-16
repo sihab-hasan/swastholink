@@ -2,5 +2,27 @@
 
 declare(strict_types=1);
 
-// PLANNED: CareDelivery/CareVisits/Resources/CareVisitResource. No executable implementation; contract, access rules and schema require review.
-// API: SL-API-207, SL-API-208, SL-API-209
+namespace App\Modules\CareDelivery\CareVisits\Resources;
+
+use App\Modules\CareDelivery\CareEpisodes\Resources\CareRecordResource;
+use App\Modules\CareDelivery\CareVisits\Models\CareVisit;
+
+final class CareVisitResource extends CareRecordResource
+{
+    protected function content(): array
+    {
+        /** @var CareVisit $visit */
+        $visit = $this->resource;
+
+        return [
+            'episodeId' => $visit->episode_id,
+            'patientId' => $visit->patientId(),
+            'workspaceId' => $visit->workspaceId(),
+            'professionalId' => $visit->professional_id,
+            'scheduledAt' => $visit->scheduled_at->toIso8601ZuluString(),
+            'arrivedAt' => $visit->arrived_at?->toIso8601ZuluString(),
+            'finishedAt' => $visit->finished_at?->toIso8601ZuluString(),
+            'encounterId' => $visit->encounter_id,
+        ];
+    }
+}

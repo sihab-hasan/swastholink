@@ -3953,6 +3953,20 @@
             "description": "Unspecified contract; operation must not be activated from this inventory."
           }
         }
+      },
+      "post": {
+        "operationId": "SL_API_799",
+        "summary": "Assign a caregiver",
+        "description": "Inventory-only contract. No approved success schema; implementation and SDK generation blocked.",
+        "x-contract-status": "unapproved",
+        "x-access-target": "Signed-in clinician of the workspace; patient consent to write care plans",
+        "x-source-request-candidate": "episodeId, professionalId, roleCode, startsOn; optional endsOn",
+        "x-source-response-candidate": "201 the record",
+        "responses": {
+          "default": {
+            "description": "Unspecified contract; operation must not be activated from this inventory."
+          }
+        }
       }
     },
     "/api/v1/care-delivery/caregivers/{id}": {
@@ -15831,6 +15845,870 @@
         "description": "Inventory-only contract. No approved success schema; implementation and SDK generation blocked.",
         "x-contract-status": "unapproved",
         "x-access-target": "Signed-in clinician of the sending workspace; patient consent to write",
+        "x-source-request-candidate": "version",
+        "x-source-response-candidate": "200 the record",
+        "responses": {
+          "default": {
+            "description": "Unspecified contract; operation must not be activated from this inventory."
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Identifier format pending review"
+          }
+        ]
+      }
+    },
+    "/api/v1/consultations/{id}/cancel": {
+      "post": {
+        "operationId": "SL_API_789",
+        "summary": "Cancel a consultation",
+        "description": "Inventory-only contract. No approved success schema; implementation and SDK generation blocked.",
+        "x-contract-status": "unapproved",
+        "x-access-target": "Signed-in clinician of the workspace; patient consent to write encounters",
+        "x-source-request-candidate": "version",
+        "x-source-response-candidate": "200 the record",
+        "responses": {
+          "default": {
+            "description": "Unspecified contract; operation must not be activated from this inventory."
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Identifier format pending review"
+          }
+        ]
+      }
+    },
+    "/api/v1/care-delivery/care-coordination/{id}/close": {
+      "post": {
+        "operationId": "SL_API_790",
+        "summary": "Close a coordination case",
+        "description": "Inventory-only contract. No approved success schema; implementation and SDK generation blocked.",
+        "x-contract-status": "unapproved",
+        "x-access-target": "Signed-in clinician of the workspace; patient consent to write care plans",
+        "x-source-request-candidate": "version",
+        "x-source-response-candidate": "200 the record",
+        "responses": {
+          "default": {
+            "description": "Unspecified contract; operation must not be activated from this inventory."
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Identifier format pending review"
+          }
+        ]
+      }
+    },
+    "/api/v1/care-delivery/care-programs/{id}/activate": {
+      "post": {
+        "operationId": "SL_API_791",
+        "summary": "Open a program for patients",
+        "description": "Inventory-only contract. No approved success schema; implementation and SDK generation blocked.",
+        "x-contract-status": "unapproved",
+        "x-access-target": "Signed-in manager of the workspace",
+        "x-source-request-candidate": "version",
+        "x-source-response-candidate": "200 the record",
+        "responses": {
+          "default": {
+            "description": "Unspecified contract; operation must not be activated from this inventory."
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Identifier format pending review"
+          }
+        ]
+      }
+    },
+    "/api/v1/care-delivery/care-programs/{id}/close": {
+      "post": {
+        "operationId": "SL_API_792",
+        "summary": "Close a program",
+        "description": "Inventory-only contract. No approved success schema; implementation and SDK generation blocked.",
+        "x-contract-status": "unapproved",
+        "x-access-target": "Signed-in manager of the workspace",
+        "x-source-request-candidate": "version",
+        "x-source-response-candidate": "200 the record",
+        "responses": {
+          "default": {
+            "description": "Unspecified contract; operation must not be activated from this inventory."
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Identifier format pending review"
+          }
+        ]
+      }
+    },
+    "/api/v1/care-delivery/care-enrollment/{id}/complete": {
+      "post": {
+        "operationId": "SL_API_793",
+        "summary": "Complete an enrolment",
+        "description": "Inventory-only contract. No approved success schema; implementation and SDK generation blocked.",
+        "x-contract-status": "unapproved",
+        "x-access-target": "Signed-in clinician of the workspace; patient consent to write care plans",
+        "x-source-request-candidate": "version",
+        "x-source-response-candidate": "200 the record",
+        "responses": {
+          "default": {
+            "description": "Unspecified contract; operation must not be activated from this inventory."
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Identifier format pending review"
+          }
+        ]
+      }
+    },
+    "/api/v1/care-delivery/care-enrollment/{id}/withdraw": {
+      "post": {
+        "operationId": "SL_API_794",
+        "summary": "End an enrolment early",
+        "description": "Inventory-only contract. No approved success schema; implementation and SDK generation blocked.",
+        "x-contract-status": "unapproved",
+        "x-access-target": "Signed-in clinician of the workspace; patient consent to write care plans",
+        "x-source-request-candidate": "version, endReasonCode",
+        "x-source-response-candidate": "200 the record",
+        "responses": {
+          "default": {
+            "description": "Unspecified contract; operation must not be activated from this inventory."
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Identifier format pending review"
+          }
+        ]
+      }
+    },
+    "/api/v1/care-delivery/care-episodes/{id}/activate": {
+      "post": {
+        "operationId": "SL_API_795",
+        "summary": "Start or resume an episode",
+        "description": "Inventory-only contract. No approved success schema; implementation and SDK generation blocked.",
+        "x-contract-status": "unapproved",
+        "x-access-target": "Signed-in clinician of the workspace; patient consent to write care plans",
+        "x-source-request-candidate": "version",
+        "x-source-response-candidate": "200 the record",
+        "responses": {
+          "default": {
+            "description": "Unspecified contract; operation must not be activated from this inventory."
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Identifier format pending review"
+          }
+        ]
+      }
+    },
+    "/api/v1/care-delivery/care-episodes/{id}/hold": {
+      "post": {
+        "operationId": "SL_API_796",
+        "summary": "Pause an episode",
+        "description": "Inventory-only contract. No approved success schema; implementation and SDK generation blocked.",
+        "x-contract-status": "unapproved",
+        "x-access-target": "Signed-in clinician of the workspace; patient consent to write care plans",
+        "x-source-request-candidate": "version",
+        "x-source-response-candidate": "200 the record",
+        "responses": {
+          "default": {
+            "description": "Unspecified contract; operation must not be activated from this inventory."
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Identifier format pending review"
+          }
+        ]
+      }
+    },
+    "/api/v1/care-delivery/care-episodes/{id}/complete": {
+      "post": {
+        "operationId": "SL_API_797",
+        "summary": "Complete an episode",
+        "description": "Inventory-only contract. No approved success schema; implementation and SDK generation blocked.",
+        "x-contract-status": "unapproved",
+        "x-access-target": "Signed-in clinician of the workspace; patient consent to write care plans",
+        "x-source-request-candidate": "version",
+        "x-source-response-candidate": "200 the record",
+        "responses": {
+          "default": {
+            "description": "Unspecified contract; operation must not be activated from this inventory."
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Identifier format pending review"
+          }
+        ]
+      }
+    },
+    "/api/v1/care-delivery/care-episodes/{id}/cancel": {
+      "post": {
+        "operationId": "SL_API_798",
+        "summary": "Cancel an episode",
+        "description": "Inventory-only contract. No approved success schema; implementation and SDK generation blocked.",
+        "x-contract-status": "unapproved",
+        "x-access-target": "Signed-in clinician of the workspace; patient consent to write care plans",
+        "x-source-request-candidate": "version",
+        "x-source-response-candidate": "200 the record",
+        "responses": {
+          "default": {
+            "description": "Unspecified contract; operation must not be activated from this inventory."
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Identifier format pending review"
+          }
+        ]
+      }
+    },
+    "/api/v1/care-delivery/caregivers/{id}/end": {
+      "post": {
+        "operationId": "SL_API_800",
+        "summary": "End an assignment",
+        "description": "Inventory-only contract. No approved success schema; implementation and SDK generation blocked.",
+        "x-contract-status": "unapproved",
+        "x-access-target": "Signed-in clinician of the workspace; patient consent to write care plans",
+        "x-source-request-candidate": "version",
+        "x-source-response-candidate": "200 the record",
+        "responses": {
+          "default": {
+            "description": "Unspecified contract; operation must not be activated from this inventory."
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Identifier format pending review"
+          }
+        ]
+      }
+    },
+    "/api/v1/care-delivery/care-visits/{id}/start": {
+      "post": {
+        "operationId": "SL_API_801",
+        "summary": "Record the arrival",
+        "description": "Inventory-only contract. No approved success schema; implementation and SDK generation blocked.",
+        "x-contract-status": "unapproved",
+        "x-access-target": "Signed-in clinician of the workspace; patient consent to write care plans",
+        "x-source-request-candidate": "version",
+        "x-source-response-candidate": "200 the record",
+        "responses": {
+          "default": {
+            "description": "Unspecified contract; operation must not be activated from this inventory."
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Identifier format pending review"
+          }
+        ]
+      }
+    },
+    "/api/v1/care-delivery/care-visits/{id}/complete": {
+      "post": {
+        "operationId": "SL_API_802",
+        "summary": "Complete a visit",
+        "description": "Inventory-only contract. No approved success schema; implementation and SDK generation blocked.",
+        "x-contract-status": "unapproved",
+        "x-access-target": "Signed-in clinician of the workspace; patient consent to write care plans",
+        "x-source-request-candidate": "version; optional encounterId",
+        "x-source-response-candidate": "200 the record",
+        "responses": {
+          "default": {
+            "description": "Unspecified contract; operation must not be activated from this inventory."
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Identifier format pending review"
+          }
+        ]
+      }
+    },
+    "/api/v1/care-delivery/care-visits/{id}/miss": {
+      "post": {
+        "operationId": "SL_API_803",
+        "summary": "Mark a visit as missed",
+        "description": "Inventory-only contract. No approved success schema; implementation and SDK generation blocked.",
+        "x-contract-status": "unapproved",
+        "x-access-target": "Signed-in clinician of the workspace; patient consent to write care plans",
+        "x-source-request-candidate": "version",
+        "x-source-response-candidate": "200 the record",
+        "responses": {
+          "default": {
+            "description": "Unspecified contract; operation must not be activated from this inventory."
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Identifier format pending review"
+          }
+        ]
+      }
+    },
+    "/api/v1/care-delivery/care-visits/{id}/cancel": {
+      "post": {
+        "operationId": "SL_API_804",
+        "summary": "Cancel a visit",
+        "description": "Inventory-only contract. No approved success schema; implementation and SDK generation blocked.",
+        "x-contract-status": "unapproved",
+        "x-access-target": "Signed-in clinician of the workspace; patient consent to write care plans",
+        "x-source-request-candidate": "version",
+        "x-source-response-candidate": "200 the record",
+        "responses": {
+          "default": {
+            "description": "Unspecified contract; operation must not be activated from this inventory."
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Identifier format pending review"
+          }
+        ]
+      }
+    },
+    "/api/v1/care-delivery/care-tasks/{id}/complete": {
+      "post": {
+        "operationId": "SL_API_805",
+        "summary": "Complete a task",
+        "description": "Inventory-only contract. No approved success schema; implementation and SDK generation blocked.",
+        "x-contract-status": "unapproved",
+        "x-access-target": "Signed-in clinician of the workspace; patient consent to write care plans",
+        "x-source-request-candidate": "version",
+        "x-source-response-candidate": "200 the record",
+        "responses": {
+          "default": {
+            "description": "Unspecified contract; operation must not be activated from this inventory."
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Identifier format pending review"
+          }
+        ]
+      }
+    },
+    "/api/v1/care-delivery/care-tasks/{id}/cancel": {
+      "post": {
+        "operationId": "SL_API_806",
+        "summary": "Cancel a task",
+        "description": "Inventory-only contract. No approved success schema; implementation and SDK generation blocked.",
+        "x-contract-status": "unapproved",
+        "x-access-target": "Signed-in clinician of the workspace; patient consent to write care plans",
+        "x-source-request-candidate": "version",
+        "x-source-response-candidate": "200 the record",
+        "responses": {
+          "default": {
+            "description": "Unspecified contract; operation must not be activated from this inventory."
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Identifier format pending review"
+          }
+        ]
+      }
+    },
+    "/api/v1/care-delivery/home-care/{id}/activate": {
+      "post": {
+        "operationId": "SL_API_807",
+        "summary": "Start a home care plan",
+        "description": "Inventory-only contract. No approved success schema; implementation and SDK generation blocked.",
+        "x-contract-status": "unapproved",
+        "x-access-target": "Signed-in clinician of the workspace; patient consent to write care plans",
+        "x-source-request-candidate": "version",
+        "x-source-response-candidate": "200 the record",
+        "responses": {
+          "default": {
+            "description": "Unspecified contract; operation must not be activated from this inventory."
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Identifier format pending review"
+          }
+        ]
+      }
+    },
+    "/api/v1/care-delivery/home-care/{id}/end": {
+      "post": {
+        "operationId": "SL_API_808",
+        "summary": "End a home care plan",
+        "description": "Inventory-only contract. No approved success schema; implementation and SDK generation blocked.",
+        "x-contract-status": "unapproved",
+        "x-access-target": "Signed-in clinician of the workspace; patient consent to write care plans",
+        "x-source-request-candidate": "version",
+        "x-source-response-candidate": "200 the record",
+        "responses": {
+          "default": {
+            "description": "Unspecified contract; operation must not be activated from this inventory."
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Identifier format pending review"
+          }
+        ]
+      }
+    },
+    "/api/v1/care-delivery/rehabilitation/{id}/complete": {
+      "post": {
+        "operationId": "SL_API_809",
+        "summary": "Complete a session",
+        "description": "Inventory-only contract. No approved success schema; implementation and SDK generation blocked.",
+        "x-contract-status": "unapproved",
+        "x-access-target": "Signed-in clinician of the workspace; patient consent to write care plans",
+        "x-source-request-candidate": "version; optional noteRecordId",
+        "x-source-response-candidate": "200 the record",
+        "responses": {
+          "default": {
+            "description": "Unspecified contract; operation must not be activated from this inventory."
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Identifier format pending review"
+          }
+        ]
+      }
+    },
+    "/api/v1/care-delivery/rehabilitation/{id}/miss": {
+      "post": {
+        "operationId": "SL_API_810",
+        "summary": "Mark a session as missed",
+        "description": "Inventory-only contract. No approved success schema; implementation and SDK generation blocked.",
+        "x-contract-status": "unapproved",
+        "x-access-target": "Signed-in clinician of the workspace; patient consent to write care plans",
+        "x-source-request-candidate": "version",
+        "x-source-response-candidate": "200 the record",
+        "responses": {
+          "default": {
+            "description": "Unspecified contract; operation must not be activated from this inventory."
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Identifier format pending review"
+          }
+        ]
+      }
+    },
+    "/api/v1/care-delivery/rehabilitation/{id}/cancel": {
+      "post": {
+        "operationId": "SL_API_811",
+        "summary": "Cancel a session",
+        "description": "Inventory-only contract. No approved success schema; implementation and SDK generation blocked.",
+        "x-contract-status": "unapproved",
+        "x-access-target": "Signed-in clinician of the workspace; patient consent to write care plans",
+        "x-source-request-candidate": "version",
+        "x-source-response-candidate": "200 the record",
+        "responses": {
+          "default": {
+            "description": "Unspecified contract; operation must not be activated from this inventory."
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Identifier format pending review"
+          }
+        ]
+      }
+    },
+    "/api/v1/care-delivery/follow-ups/{id}/book": {
+      "post": {
+        "operationId": "SL_API_812",
+        "summary": "Link the booked visit",
+        "description": "Inventory-only contract. No approved success schema; implementation and SDK generation blocked.",
+        "x-contract-status": "unapproved",
+        "x-access-target": "Signed-in clinician of the workspace; patient consent to write care plans",
+        "x-source-request-candidate": "version, appointmentId",
+        "x-source-response-candidate": "200 the record",
+        "responses": {
+          "default": {
+            "description": "Unspecified contract; operation must not be activated from this inventory."
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Identifier format pending review"
+          }
+        ]
+      }
+    },
+    "/api/v1/care-delivery/follow-ups/{id}/complete": {
+      "post": {
+        "operationId": "SL_API_813",
+        "summary": "Complete a follow-up",
+        "description": "Inventory-only contract. No approved success schema; implementation and SDK generation blocked.",
+        "x-contract-status": "unapproved",
+        "x-access-target": "Signed-in clinician of the workspace; patient consent to write care plans",
+        "x-source-request-candidate": "version",
+        "x-source-response-candidate": "200 the record",
+        "responses": {
+          "default": {
+            "description": "Unspecified contract; operation must not be activated from this inventory."
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Identifier format pending review"
+          }
+        ]
+      }
+    },
+    "/api/v1/care-delivery/follow-ups/{id}/miss": {
+      "post": {
+        "operationId": "SL_API_814",
+        "summary": "Mark a follow-up as missed",
+        "description": "Inventory-only contract. No approved success schema; implementation and SDK generation blocked.",
+        "x-contract-status": "unapproved",
+        "x-access-target": "Signed-in clinician of the workspace; patient consent to write care plans",
+        "x-source-request-candidate": "version",
+        "x-source-response-candidate": "200 the record",
+        "responses": {
+          "default": {
+            "description": "Unspecified contract; operation must not be activated from this inventory."
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Identifier format pending review"
+          }
+        ]
+      }
+    },
+    "/api/v1/care-delivery/follow-ups/{id}/cancel": {
+      "post": {
+        "operationId": "SL_API_815",
+        "summary": "Cancel a follow-up",
+        "description": "Inventory-only contract. No approved success schema; implementation and SDK generation blocked.",
+        "x-contract-status": "unapproved",
+        "x-access-target": "Signed-in clinician of the workspace; patient consent to write care plans",
+        "x-source-request-candidate": "version",
+        "x-source-response-candidate": "200 the record",
+        "responses": {
+          "default": {
+            "description": "Unspecified contract; operation must not be activated from this inventory."
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Identifier format pending review"
+          }
+        ]
+      }
+    },
+    "/api/v1/care-delivery/care-escalations/{id}/acknowledge": {
+      "post": {
+        "operationId": "SL_API_816",
+        "summary": "Acknowledge an escalation",
+        "description": "Inventory-only contract. No approved success schema; implementation and SDK generation blocked.",
+        "x-contract-status": "unapproved",
+        "x-access-target": "Signed-in clinician of the workspace; patient consent to write care plans",
+        "x-source-request-candidate": "version",
+        "x-source-response-candidate": "200 the record",
+        "responses": {
+          "default": {
+            "description": "Unspecified contract; operation must not be activated from this inventory."
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Identifier format pending review"
+          }
+        ]
+      }
+    },
+    "/api/v1/care-delivery/care-escalations/{id}/resolve": {
+      "post": {
+        "operationId": "SL_API_817",
+        "summary": "Resolve an escalation",
+        "description": "Inventory-only contract. No approved success schema; implementation and SDK generation blocked.",
+        "x-contract-status": "unapproved",
+        "x-access-target": "Signed-in clinician of the workspace; patient consent to write care plans",
+        "x-source-request-candidate": "version",
+        "x-source-response-candidate": "200 the record",
+        "responses": {
+          "default": {
+            "description": "Unspecified contract; operation must not be activated from this inventory."
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Identifier format pending review"
+          }
+        ]
+      }
+    },
+    "/api/v1/care-delivery/care-transitions/{id}/accept": {
+      "post": {
+        "operationId": "SL_API_818",
+        "summary": "Accept a handover",
+        "description": "Inventory-only contract. No approved success schema; implementation and SDK generation blocked.",
+        "x-contract-status": "unapproved",
+        "x-access-target": "Signed-in provider of the receiving workspace; patient consent to read care plans",
+        "x-source-request-candidate": "version",
+        "x-source-response-candidate": "200 the record",
+        "responses": {
+          "default": {
+            "description": "Unspecified contract; operation must not be activated from this inventory."
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Identifier format pending review"
+          }
+        ]
+      }
+    },
+    "/api/v1/care-delivery/care-transitions/{id}/decline": {
+      "post": {
+        "operationId": "SL_API_819",
+        "summary": "Decline a handover",
+        "description": "Inventory-only contract. No approved success schema; implementation and SDK generation blocked.",
+        "x-contract-status": "unapproved",
+        "x-access-target": "Signed-in provider of the receiving workspace; patient consent to read care plans",
+        "x-source-request-candidate": "version",
+        "x-source-response-candidate": "200 the record",
+        "responses": {
+          "default": {
+            "description": "Unspecified contract; operation must not be activated from this inventory."
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Identifier format pending review"
+          }
+        ]
+      }
+    },
+    "/api/v1/care-delivery/care-transitions/{id}/complete": {
+      "post": {
+        "operationId": "SL_API_820",
+        "summary": "Complete a handover",
+        "description": "Inventory-only contract. No approved success schema; implementation and SDK generation blocked.",
+        "x-contract-status": "unapproved",
+        "x-access-target": "Signed-in provider of the receiving workspace; patient consent to read care plans",
+        "x-source-request-candidate": "version",
+        "x-source-response-candidate": "200 the record",
+        "responses": {
+          "default": {
+            "description": "Unspecified contract; operation must not be activated from this inventory."
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Identifier format pending review"
+          }
+        ]
+      }
+    },
+    "/api/v1/care-delivery/care-transitions/{id}/cancel": {
+      "post": {
+        "operationId": "SL_API_821",
+        "summary": "Cancel a handover",
+        "description": "Inventory-only contract. No approved success schema; implementation and SDK generation blocked.",
+        "x-contract-status": "unapproved",
+        "x-access-target": "Signed-in clinician of the requesting workspace; patient consent to write care plans",
         "x-source-request-candidate": "version",
         "x-source-response-candidate": "200 the record",
         "responses": {

@@ -1,14 +1,16 @@
 {
   "domain": "CareDelivery",
   "module": "CareEnrollment",
-  "publicApiStatus": "planned",
+  "publicApiStatus": "served",
   "existingPhpFiles": [
     "Actions/CreateCareEnrollment.php",
     "Controllers/CareEnrollmentController.php",
+    "Enums/CareEnrollmentStatus.php",
     "Models/CareEnrollment.php",
     "Policies/CareEnrollmentPolicy.php",
     "Queries/CareEnrollmentQuery.php",
     "Requests/StoreCareEnrollmentRequest.php",
+    "Requests/WithdrawCareEnrollmentRequest.php",
     "Resources/CareEnrollmentResource.php"
   ],
   "requiredBeforeActivation": [

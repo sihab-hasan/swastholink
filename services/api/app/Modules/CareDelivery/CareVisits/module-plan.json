@@ -1,13 +1,16 @@
 {
   "domain": "CareDelivery",
   "module": "CareVisits",
-  "publicApiStatus": "planned",
+  "publicApiStatus": "served",
   "existingPhpFiles": [
     "Actions/CreateCareVisit.php",
+    "Actions/FinishCareVisit.php",
     "Controllers/CareVisitController.php",
+    "Enums/CareVisitStatus.php",
     "Models/CareVisit.php",
     "Policies/CareVisitPolicy.php",
     "Queries/CareVisitQuery.php",
+    "Requests/CompleteCareVisitRequest.php",
     "Requests/StoreCareVisitRequest.php",
     "Resources/CareVisitResource.php"
   ],

@@ -57,6 +57,20 @@ final class ConsentEvaluationService
             ->orWhereExists($consents));
     }
 
+    /**
+     * For care data that is not a medical record. Matches the rows of an outer query whose workspace the user works in
+     * and whose patient lets that workspace, or this user, read every record of the kind.
+     *
+     * @return Builder<Consent>
+     */
+    public function sharing(User $user, ClinicalRecordKind $kind, string $patientColumn, string $workspaceColumn): Builder
+    {
+        return $this->activeFor($user)->whereColumn('consent_grants.patient_id', $patientColumn)
+            ->whereIn($workspaceColumn, $this->providers->workspaceIds($user))
+            ->where(fn ($q) => $q->whereColumn('consent_grants.recipient_workspace_id', $workspaceColumn)->orWhere('consent_grants.recipient_user_id', $user->id))
+            ->whereHas('scopes', fn ($scope) => $scope->where('action', ConsentAction::Read)->where('record_kind', $kind));
+    }
+
     /** Whether the user may add a record of this kind for the workspace, or correct the given one. */
     public function mayWrite(User $user, string $patientId, string $workspaceId, ClinicalRecordKind $kind, ?string $recordId = null): bool
     {

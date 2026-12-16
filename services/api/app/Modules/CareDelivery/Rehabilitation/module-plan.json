@@ -1,13 +1,15 @@
 {
   "domain": "CareDelivery",
   "module": "Rehabilitation",
-  "publicApiStatus": "planned",
+  "publicApiStatus": "served",
   "existingPhpFiles": [
     "Actions/CreateRehabilitationSession.php",
     "Controllers/RehabilitationSessionController.php",
+    "Enums/RehabilitationSessionStatus.php",
     "Models/RehabilitationSession.php",
     "Policies/RehabilitationSessionPolicy.php",
     "Queries/RehabilitationSessionQuery.php",
+    "Requests/CompleteRehabilitationSessionRequest.php",
     "Requests/StoreRehabilitationSessionRequest.php",
     "Resources/RehabilitationSessionResource.php"
   ],

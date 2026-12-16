@@ -1,10 +1,11 @@
 {
   "domain": "CareDelivery",
   "module": "CareTasks",
-  "publicApiStatus": "planned",
+  "publicApiStatus": "served",
   "existingPhpFiles": [
     "Actions/CreateCareTask.php",
     "Controllers/CareTaskController.php",
+    "Enums/CareTaskStatus.php",
     "Models/CareTask.php",
     "Policies/CareTaskPolicy.php",
     "Queries/CareTaskQuery.php",

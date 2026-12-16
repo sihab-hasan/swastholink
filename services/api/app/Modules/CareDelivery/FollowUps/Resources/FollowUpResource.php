@@ -2,5 +2,26 @@
 
 declare(strict_types=1);
 
-// PLANNED: CareDelivery/FollowUps/Resources/FollowUpResource. No executable implementation; contract, access rules and schema require review.
-// API: SL-API-225, SL-API-226, SL-API-227
+namespace App\Modules\CareDelivery\FollowUps\Resources;
+
+use App\Modules\CareDelivery\CareEpisodes\Resources\CareRecordResource;
+use App\Modules\CareDelivery\FollowUps\Models\FollowUp;
+
+final class FollowUpResource extends CareRecordResource
+{
+    protected function content(): array
+    {
+        /** @var FollowUp $followUp */
+        $followUp = $this->resource;
+
+        return [
+            'patientId' => $followUp->patient_id,
+            'workspaceId' => $followUp->workspace_id,
+            'episodeId' => $followUp->episode_id,
+            'sourceEncounterId' => $followUp->source_encounter_id,
+            'appointmentId' => $followUp->appointment_id,
+            'reason' => $followUp->reason,
+            'dueOn' => $followUp->due_on->toDateString(),
+        ];
+    }
+}

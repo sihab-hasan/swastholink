@@ -1,13 +1,15 @@
 {
   "domain": "CareDelivery",
   "module": "FollowUps",
-  "publicApiStatus": "planned",
+  "publicApiStatus": "served",
   "existingPhpFiles": [
     "Actions/CreateFollowUp.php",
     "Controllers/FollowUpController.php",
+    "Enums/FollowUpStatus.php",
     "Models/FollowUp.php",
     "Policies/FollowUpPolicy.php",
     "Queries/FollowUpQuery.php",
+    "Requests/BookFollowUpRequest.php",
     "Requests/StoreFollowUpRequest.php",
     "Resources/FollowUpResource.php"
   ],

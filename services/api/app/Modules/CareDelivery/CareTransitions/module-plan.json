@@ -1,10 +1,11 @@
 {
   "domain": "CareDelivery",
   "module": "CareTransitions",
-  "publicApiStatus": "planned",
+  "publicApiStatus": "served",
   "existingPhpFiles": [
     "Actions/CreateCareTransition.php",
     "Controllers/CareTransitionController.php",
+    "Enums/CareTransitionStatus.php",
     "Models/CareTransition.php",
     "Policies/CareTransitionPolicy.php",
     "Queries/CareTransitionQuery.php",

@@ -1,10 +1,12 @@
 {
   "domain": "CareDelivery",
   "module": "CareEscalations",
-  "publicApiStatus": "planned",
+  "publicApiStatus": "served",
   "existingPhpFiles": [
     "Actions/CreateCareEscalation.php",
     "Controllers/CareEscalationController.php",
+    "Enums/CareEscalationSeverity.php",
+    "Enums/CareEscalationStatus.php",
     "Models/CareEscalation.php",
     "Policies/CareEscalationPolicy.php",
     "Queries/CareEscalationQuery.php",

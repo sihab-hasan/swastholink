@@ -1,10 +1,11 @@
 {
   "domain": "CareDelivery",
   "module": "PatientEngagement",
-  "publicApiStatus": "planned",
+  "publicApiStatus": "served",
   "existingPhpFiles": [
     "Actions/CreatePatientEngagementEvent.php",
     "Controllers/PatientEngagementEventController.php",
+    "Enums/EngagementChannel.php",
     "Models/PatientEngagementEvent.php",
     "Policies/PatientEngagementEventPolicy.php",
     "Queries/PatientEngagementEventQuery.php",

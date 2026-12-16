@@ -2,5 +2,19 @@
 
 declare(strict_types=1);
 
-// PLANNED: CareDelivery/CareTransitions/Policies/CareTransitionPolicy. No executable implementation; contract, access rules and schema require review.
-// API: SL-API-231, SL-API-232, SL-API-233
+namespace App\Modules\CareDelivery\CareTransitions\Policies;
+
+use App\Modules\CareDelivery\CareTransitions\Models\CareTransition;
+use App\Modules\HealthcareNetwork\Professionals\Services\ProviderAccess;
+use App\Modules\Platform\Identity\Models\User;
+
+final class CareTransitionPolicy
+{
+    public function __construct(private ProviderAccess $providers) {}
+
+    /** Anyone with a provider role in the workspace that was asked. */
+    public function answer(User $user, CareTransition $transition): bool
+    {
+        return in_array($transition->to_workspace_id, $this->providers->workspaceIds($user), true);
+    }
+}

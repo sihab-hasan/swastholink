@@ -2,5 +2,14 @@
 
 declare(strict_types=1);
 
-// PLANNED: CareDelivery/CareEnrollment/Requests/StoreCareEnrollmentRequest. No executable implementation; contract, access rules and schema require review.
-// API: SL-API-201
+namespace App\Modules\CareDelivery\CareEnrollment\Requests;
+
+use App\Modules\CareDelivery\CareEpisodes\Requests\CareRecordRequest;
+
+final class StoreCareEnrollmentRequest extends CareRecordRequest
+{
+    public function rules(): array
+    {
+        return ['programId' => ['required', 'uuid'], 'patientId' => ['required', 'uuid']];
+    }
+}

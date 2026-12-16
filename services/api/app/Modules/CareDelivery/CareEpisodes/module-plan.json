@@ -1,15 +1,29 @@
 {
   "domain": "CareDelivery",
   "module": "CareEpisodes",
-  "publicApiStatus": "planned",
+  "publicApiStatus": "served",
   "existingPhpFiles": [
+    "Actions/ChangeCareStatus.php",
     "Actions/CreateCareEpisode.php",
+    "Actions/EndCareEpisode.php",
     "Controllers/CareEpisodeController.php",
+    "Controllers/CareRecordController.php",
+    "Enums/CareEpisodeStatus.php",
+    "Enums/CareStatus.php",
     "Models/CareEpisode.php",
+    "Models/CareRecord.php",
+    "Models/EpisodeRecord.php",
     "Policies/CareEpisodePolicy.php",
     "Queries/CareEpisodeQuery.php",
+    "Queries/CareRecordQuery.php",
+    "Requests/CareRecordRequest.php",
+    "Requests/ChangeCareStatusRequest.php",
     "Requests/StoreCareEpisodeRequest.php",
-    "Resources/CareEpisodeResource.php"
+    "Resources/CareEpisodeResource.php",
+    "Resources/CareRecordResource.php",
+    "Services/CareAccess.php",
+    "Services/CareReferences.php",
+    "Services/OpenEpisode.php"
   ],
   "requiredBeforeActivation": [
     "review implementation and migrations",

@@ -3939,7 +3939,7 @@
     "common_columns": ["id", "created_at", "updated_at"],
     "constraints": "Unique (encounter_id); Unique (appointment_id) when (appointment_id IS NOT NULL) AND (status <> 'cancelled'); Index: (appointment_id)",
     "notes": "",
-    "status": "DESIGNED_REQUIRES_MIGRATION_REVIEW"
+    "status": "IMPLEMENTED"
   },
   {
     "id": "SL-DB-055",
@@ -4059,7 +4059,7 @@
     "common_columns": ["id", "created_at", "updated_at"],
     "constraints": "Check: (status = 'closed') = (closed_at is not null); Index: (coordinator_id), (episode_id), (patient_id), (workspace_id)",
     "notes": "",
-    "status": "DESIGNED_REQUIRES_MIGRATION_REVIEW"
+    "status": "IMPLEMENTED"
   },
   {
     "id": "SL-DB-057",
@@ -4107,7 +4107,7 @@
     "common_columns": ["id", "created_at", "updated_at"],
     "constraints": "Unique (workspace_id, name)",
     "notes": "",
-    "status": "DESIGNED_REQUIRES_MIGRATION_REVIEW"
+    "status": "IMPLEMENTED"
   },
   {
     "id": "SL-DB-058",
@@ -4161,7 +4161,7 @@
     "common_columns": ["id", "created_at", "updated_at"],
     "constraints": "Unique (program_id, patient_id) when status = 'active'; Check: (status = 'active') = (ended_at is null); Index: (patient_id), (program_id)",
     "notes": "",
-    "status": "DESIGNED_REQUIRES_MIGRATION_REVIEW"
+    "status": "IMPLEMENTED"
   },
   {
     "id": "SL-DB-059",
@@ -4227,7 +4227,7 @@
     "common_columns": ["id", "created_at", "updated_at"],
     "constraints": "Check: ends_at >= starts_at; Index: (enrollment_id), (lead_professional_id), (patient_id), (workspace_id)",
     "notes": "",
-    "status": "DESIGNED_REQUIRES_MIGRATION_REVIEW"
+    "status": "IMPLEMENTED"
   },
   {
     "id": "SL-DB-060",
@@ -4286,8 +4286,8 @@
     ],
     "common_columns": ["id", "created_at", "updated_at"],
     "constraints": "Unique (episode_id, caregiver_user_id) when status = 'active'; Index: (caregiver_user_id), (episode_id), (relationship_id)",
-    "notes": "",
-    "status": "DESIGNED_REQUIRES_MIGRATION_REVIEW"
+    "notes": "`relationship_id` waits for patient relationships.",
+    "status": "IMPLEMENTED"
   },
   {
     "id": "SL-DB-061",
@@ -4352,8 +4352,8 @@
     ],
     "common_columns": ["id", "created_at", "updated_at"],
     "constraints": "Unique (encounter_id) when encounter_id IS NOT NULL; Check: finished_at >= arrived_at; Index: (address_id), (episode_id), (professional_id)",
-    "notes": "",
-    "status": "DESIGNED_REQUIRES_MIGRATION_REVIEW"
+    "notes": "`address_id` waits for patient addresses.",
+    "status": "IMPLEMENTED"
   },
   {
     "id": "SL-DB-062",
@@ -4419,7 +4419,7 @@
     "common_columns": ["id", "created_at", "updated_at"],
     "constraints": "Check: (status = 'done') = (completed_at is not null); Index: (assigned_to, status, due_at), (completed_by), (episode_id)",
     "notes": "",
-    "status": "DESIGNED_REQUIRES_MIGRATION_REVIEW"
+    "status": "IMPLEMENTED"
   },
   {
     "id": "SL-DB-063",
@@ -4466,8 +4466,8 @@
     ],
     "common_columns": ["id", "created_at", "updated_at"],
     "constraints": "Unique (episode_id) when status <> 'ended'; Index: (address_id), (episode_id)",
-    "notes": "",
-    "status": "DESIGNED_REQUIRES_MIGRATION_REVIEW"
+    "notes": "`address_id` waits for patient addresses.",
+    "status": "IMPLEMENTED"
   },
   {
     "id": "SL-DB-064",
@@ -4521,7 +4521,7 @@
     "common_columns": ["id", "created_at", "updated_at"],
     "constraints": "Unique (episode_id, session_number); Index: (note_record_id), (professional_id)",
     "notes": "",
-    "status": "DESIGNED_REQUIRES_MIGRATION_REVIEW"
+    "status": "IMPLEMENTED"
   },
   {
     "id": "SL-DB-065",
@@ -4623,7 +4623,7 @@
     "common_columns": ["id", "created_at"],
     "constraints": "Index: (patient_id, occurred_at), (recorded_by), (workspace_id); Append only: the database refuses changes and deletion",
     "notes": "",
-    "status": "DESIGNED_REQUIRES_MIGRATION_REVIEW"
+    "status": "IMPLEMENTED"
   },
   {
     "id": "SL-DB-067",
@@ -4695,7 +4695,7 @@
     "common_columns": ["id", "created_at", "updated_at"],
     "constraints": "Index: (appointment_id), (episode_id), (patient_id), (source_encounter_id), (workspace_id, status, due_on)",
     "notes": "The visit that asked for it is linked, so every doctor can use follow-ups without a care programme.",
-    "status": "DESIGNED_REQUIRES_MIGRATION_REVIEW"
+    "status": "IMPLEMENTED"
   },
   {
     "id": "SL-DB-068",
@@ -4767,7 +4767,7 @@
     "common_columns": ["id", "created_at", "updated_at"],
     "constraints": "Check: (status = 'resolved') = (resolved_at is not null); Index: (assigned_to), (episode_id), (raised_by)",
     "notes": "",
-    "status": "DESIGNED_REQUIRES_MIGRATION_REVIEW"
+    "status": "IMPLEMENTED"
   },
   {
     "id": "SL-DB-069",
@@ -4832,8 +4832,8 @@
     ],
     "common_columns": ["id", "created_at", "updated_at"],
     "constraints": "Check: from_workspace_id <> to_workspace_id; Index: (answered_by), (episode_id), (from_workspace_id), (handover_document_id), (requested_by), (to_workspace_id)",
-    "notes": "",
-    "status": "DESIGNED_REQUIRES_MIGRATION_REVIEW"
+    "notes": "`handover_document_id` waits for the document tables.",
+    "status": "IMPLEMENTED"
   },
   {
     "id": "SL-DB-261",

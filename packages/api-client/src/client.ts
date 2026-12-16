@@ -47,6 +47,19 @@ import { createClinicalReferralsEndpoints } from "./endpoints/clinical/referrals
 import { createCareAppointmentsEndpoints } from "./endpoints/care-delivery/appointments"
 import { createCareSchedulingEndpoints } from "./endpoints/care-delivery/scheduling"
 import { createCareConsultationsEndpoints } from "./endpoints/care-delivery/consultations"
+import { createCareCoordinationEndpoints } from "./endpoints/care-delivery/care-coordination"
+import { createCareProgramsEndpoints } from "./endpoints/care-delivery/care-programs"
+import { createCareEnrollmentsEndpoints } from "./endpoints/care-delivery/care-enrollment"
+import { createCareEpisodesEndpoints } from "./endpoints/care-delivery/care-episodes"
+import { createCareCaregiversEndpoints } from "./endpoints/care-delivery/caregivers"
+import { createCareVisitsEndpoints } from "./endpoints/care-delivery/care-visits"
+import { createCareTasksEndpoints } from "./endpoints/care-delivery/care-tasks"
+import { createCareHomeCareEndpoints } from "./endpoints/care-delivery/home-care"
+import { createCareRehabilitationEndpoints } from "./endpoints/care-delivery/rehabilitation"
+import { createCareEngagementEndpoints } from "./endpoints/care-delivery/patient-engagement"
+import { createCareFollowUpsEndpoints } from "./endpoints/care-delivery/follow-ups"
+import { createCareEscalationsEndpoints } from "./endpoints/care-delivery/care-escalations"
+import { createCareTransitionsEndpoints } from "./endpoints/care-delivery/care-transitions"
 import { createDiagnosticsTestsEndpoints } from "./endpoints/diagnostics/tests"
 import { createDiagnosticsOrdersEndpoints } from "./endpoints/diagnostics/orders"
 import { createDiagnosticsResultsEndpoints } from "./endpoints/diagnostics/results"
@@ -181,6 +194,19 @@ export function createClient(config: ApiClientConfig) {
       appointments: createCareAppointmentsEndpoints(transport),
       scheduling: createCareSchedulingEndpoints(transport),
       consultations: createCareConsultationsEndpoints(transport),
+      coordination: createCareCoordinationEndpoints(transport),
+      programs: createCareProgramsEndpoints(transport),
+      enrollments: createCareEnrollmentsEndpoints(transport),
+      episodes: createCareEpisodesEndpoints(transport),
+      caregivers: createCareCaregiversEndpoints(transport),
+      visits: createCareVisitsEndpoints(transport),
+      tasks: createCareTasksEndpoints(transport),
+      homeCare: createCareHomeCareEndpoints(transport),
+      rehabilitation: createCareRehabilitationEndpoints(transport),
+      engagement: createCareEngagementEndpoints(transport),
+      followUps: createCareFollowUpsEndpoints(transport),
+      escalations: createCareEscalationsEndpoints(transport),
+      transitions: createCareTransitionsEndpoints(transport),
     },
     diagnostics: {
       tests: createDiagnosticsTestsEndpoints(transport),

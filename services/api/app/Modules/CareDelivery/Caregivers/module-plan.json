@@ -1,12 +1,15 @@
 {
   "domain": "CareDelivery",
   "module": "Caregivers",
-  "publicApiStatus": "planned",
+  "publicApiStatus": "served",
   "existingPhpFiles": [
+    "Actions/AssignCaregiver.php",
     "Controllers/CaregiverAssignmentController.php",
+    "Enums/CaregiverAssignmentStatus.php",
     "Models/CaregiverAssignment.php",
     "Policies/CaregiverAssignmentPolicy.php",
     "Queries/CaregiverAssignmentQuery.php",
+    "Requests/StoreCaregiverAssignmentRequest.php",
     "Resources/CaregiverAssignmentResource.php"
   ],
   "requiredBeforeActivation": [

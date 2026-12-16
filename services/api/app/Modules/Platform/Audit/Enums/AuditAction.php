@@ -141,6 +141,9 @@ enum AuditAction: string
     case PrivacyPreferenceCreate = 'privacy_preference.create';
     case PrivacyPreferenceUpdate = 'privacy_preference.update';
     case DataSubjectRequestCreate = 'data_subject_request.create';
+    case CareProgramCreate = 'care_program.create';
+    case CareProgramActivate = 'care_program.activate';
+    case CareProgramClose = 'care_program.close';
     case RetentionRuleActivate = 'retention_rule.activate';
     case RetentionRuleRetire = 'retention_rule.retire';
 
@@ -189,6 +192,7 @@ enum AuditAction: string
             self::ProviderProfileCreate, self::ProviderProfileUpdate => 'provider_profile',
             self::PrivacyPreferenceCreate, self::PrivacyPreferenceUpdate => 'privacy_preference',
             self::DataSubjectRequestCreate => 'data_subject_request',
+            self::CareProgramCreate, self::CareProgramActivate, self::CareProgramClose => 'care_program',
             self::RetentionRuleActivate, self::RetentionRuleRetire => 'retention_rule',
             default => 'user',
         };

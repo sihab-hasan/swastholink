@@ -1,10 +1,11 @@
 {
   "domain": "CareDelivery",
   "module": "CareCoordination",
-  "publicApiStatus": "planned",
+  "publicApiStatus": "served",
   "existingPhpFiles": [
     "Actions/CreateCareCoordinationCase.php",
     "Controllers/CareCoordinationCaseController.php",
+    "Enums/CareCoordinationCaseStatus.php",
     "Models/CareCoordinationCase.php",
     "Policies/CareCoordinationCasePolicy.php",
     "Queries/CareCoordinationCaseQuery.php",

@@ -2,5 +2,18 @@
 
 declare(strict_types=1);
 
-// PLANNED: CareDelivery/CareEpisodes/Queries/CareEpisodeQuery. No executable implementation; contract, access rules and schema require review.
-// API: SL-API-202, SL-API-203
+namespace App\Modules\CareDelivery\CareEpisodes\Queries;
+
+use App\Modules\CareDelivery\CareEpisodes\Models\CareEpisode;
+use Illuminate\Database\Eloquent\Builder;
+
+/**
+ * @extends CareRecordQuery<CareEpisode>
+ */
+final class CareEpisodeQuery extends CareRecordQuery
+{
+    protected function records(): Builder
+    {
+        return CareEpisode::query();
+    }
+}
