@@ -1,11 +1,12 @@
 {
   "domain": "MedicationManagement",
   "module": "MedicationCatalog",
-  "publicApiStatus": "planned",
+  "publicApiStatus": "served",
   "existingPhpFiles": [
     "Actions/CreateMedicationCatalog.php",
     "Actions/UpdateMedicationCatalog.php",
     "Controllers/MedicationCatalogController.php",
+    "Enums/MedicationStatus.php",
     "Models/MedicationCatalog.php",
     "Policies/MedicationCatalogPolicy.php",
     "Queries/MedicationCatalogQuery.php",

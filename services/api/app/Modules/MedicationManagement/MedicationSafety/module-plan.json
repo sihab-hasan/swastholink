@@ -1,13 +1,16 @@
 {
   "domain": "MedicationManagement",
   "module": "MedicationSafety",
-  "publicApiStatus": "planned",
+  "publicApiStatus": "served",
   "existingPhpFiles": [
     "Actions/CreateMedicationSafetyReview.php",
     "Controllers/MedicationSafetyReviewController.php",
+    "Enums/SafetyAlertSeverity.php",
+    "Enums/SafetyReviewStatus.php",
     "Models/MedicationSafetyReview.php",
     "Policies/MedicationSafetyReviewPolicy.php",
     "Queries/MedicationSafetyReviewQuery.php",
+    "Requests/OverrideSafetyReviewRequest.php",
     "Requests/StoreMedicationSafetyReviewRequest.php",
     "Resources/MedicationSafetyReviewResource.php"
   ],

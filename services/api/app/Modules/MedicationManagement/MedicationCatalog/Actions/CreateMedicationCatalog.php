@@ -2,5 +2,15 @@
 
 declare(strict_types=1);
 
-// PLANNED: MedicationManagement/MedicationCatalog/Actions/CreateMedicationCatalog. No executable implementation; contract, access rules and schema require review.
-// API: SL-API-265
+namespace App\Modules\MedicationManagement\MedicationCatalog\Actions;
+
+use App\Modules\MedicationManagement\MedicationCatalog\Models\MedicationCatalog;
+use App\Modules\MedicationManagement\MedicationCatalog\Requests\StoreMedicationCatalogRequest;
+
+final class CreateMedicationCatalog
+{
+    public function handle(StoreMedicationCatalogRequest $request): MedicationCatalog
+    {
+        return MedicationCatalog::query()->create($request->attributesToSave());
+    }
+}

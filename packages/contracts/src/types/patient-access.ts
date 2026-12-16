@@ -48,6 +48,7 @@ export const clinicalRecordKinds = [
   "immunization",
   "care_plan",
   "referral",
+  "medication_reconciliation",
 ] as const
 
 export type ClinicalRecordKind = (typeof clinicalRecordKinds)[number]

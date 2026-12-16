@@ -1,15 +1,17 @@
 {
   "domain": "MedicationManagement",
   "module": "MedicationDispensing",
-  "publicApiStatus": "planned",
+  "publicApiStatus": "served",
   "existingPhpFiles": [
     "Actions/CreateMedicationDispense.php",
     "Controllers/MedicationDispenseController.php",
+    "Enums/MedicationDispenseStatus.php",
     "Models/MedicationDispense.php",
     "Policies/MedicationDispensePolicy.php",
     "Queries/MedicationDispenseQuery.php",
     "Requests/StoreMedicationDispenseRequest.php",
-    "Resources/MedicationDispenseResource.php"
+    "Resources/MedicationDispenseResource.php",
+    "Services/PrescribedSupply.php"
   ],
   "requiredBeforeActivation": [
     "review implementation and migrations",

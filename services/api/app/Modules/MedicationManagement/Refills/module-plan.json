@@ -1,13 +1,15 @@
 {
   "domain": "MedicationManagement",
   "module": "Refills",
-  "publicApiStatus": "planned",
+  "publicApiStatus": "served",
   "existingPhpFiles": [
     "Actions/CreateRefillRequest.php",
     "Controllers/RefillRequestController.php",
+    "Enums/RefillRequestStatus.php",
     "Models/RefillRequest.php",
     "Policies/RefillRequestPolicy.php",
     "Queries/RefillRequestQuery.php",
+    "Requests/DeclineRefillRequestRequest.php",
     "Requests/StoreRefillRequestRequest.php",
     "Resources/RefillRequestResource.php"
   ],

@@ -4575,7 +4575,7 @@
     "common_columns": ["id", "created_at", "updated_at"],
     "constraints": "Unique (prescription_item_id, due_at); Check: (status = 'taken') = (confirmed_at is not null); Index: (confirmed_by), (episode_id)",
     "notes": "",
-    "status": "DESIGNED_REQUIRES_MIGRATION_REVIEW"
+    "status": "IMPLEMENTED"
   },
   {
     "id": "SL-DB-066",
@@ -5696,7 +5696,7 @@
     ],
     "common_columns": ["id", "created_at", "updated_at"],
     "constraints": "Unique (prescription_number); Unique (record_id); Unique (replaces_id) when replaces_id IS NOT NULL; Check: status = 'draft' or issued_at is not null; Check: (status = 'cancelled') = (cancelled_at is not null); Index: (encounter_id), (prescriber_id); Starts as a draft; after issue only its status fields may change",
-    "notes": "Never changed after issue. A correction is a new prescription that points to the old one. Only a verified prescriber may issue.",
+    "notes": "Never changed after issue. A correction is a new prescription that points to the old one. Only a verified prescriber may issue. Today the table has `record_id`, the two texts `medication` and `instructions`, `cancelled` and `valid_until`; the other columns are designed.",
     "status": "DESIGNED_REQUIRES_MIGRATION_REVIEW"
   },
   {
@@ -5778,6 +5778,12 @@
         "rule": "—"
       },
       {
+        "column": "quantity_unit",
+        "type": "varchar(32)",
+        "nullable": "Yes",
+        "rule": "Set when quantity is set"
+      },
+      {
         "column": "refills_allowed",
         "type": "smallint",
         "nullable": "No",
@@ -5798,8 +5804,8 @@
     ],
     "common_columns": ["id", "created_at", "updated_at"],
     "constraints": "Unique (prescription_id, \"position\"); Check: position > 0 and refills_allowed >= 0; Check: quantity > 0 and dose_quantity > 0 and duration_days > 0; Index: (medication_id); Lines change only while the parent is a draft",
-    "notes": "`medication_name` keeps what the doctor wrote, even if the catalogue changes later.",
-    "status": "DESIGNED_REQUIRES_MIGRATION_REVIEW"
+    "notes": "`medication_name` keeps what the doctor wrote, even if the catalogue changes later. Lines change only by a correction, and only while nothing has used them. A short prescription has no lines.",
+    "status": "IMPLEMENTED"
   },
   {
     "id": "SL-DB-083",
@@ -5895,7 +5901,7 @@
     "common_columns": ["id", "created_at", "updated_at"],
     "constraints": "Unique (code_system, code); Index: (generic_name)",
     "notes": "Imported from the DGDA list. `release` shows which import it came from.",
-    "status": "DESIGNED_REQUIRES_MIGRATION_REVIEW"
+    "status": "IMPLEMENTED"
   },
   {
     "id": "SL-DB-084",
@@ -5984,8 +5990,8 @@
     ],
     "common_columns": ["id", "created_at", "updated_at"],
     "constraints": "Unique (workspace_id, idempotency_key); Check: quantity > 0; Index: (batch_id), (dispensed_by), (medication_id), (patient_id), (prescription_item_id), (stock_movement_id)",
-    "notes": "The item is empty only for medicine sold without a prescription, which the service refuses for antibiotics and controlled medicine. The total given may not pass what was prescribed.",
-    "status": "DESIGNED_REQUIRES_MIGRATION_REVIEW"
+    "notes": "The item is empty only for medicine sold without a prescription, which the service refuses for antibiotics and controlled medicine. The total given may not pass what was prescribed. `stock_movement_id` and `batch_id` wait for the stock tables.",
+    "status": "IMPLEMENTED"
   },
   {
     "id": "SL-DB-085",
@@ -6050,8 +6056,8 @@
     ],
     "common_columns": ["id", "created_at", "updated_at"],
     "constraints": "Check: (status = 'given') = (administered_at is not null) or status = 'entered_in_error'; Index: (administered_by), (prescription_item_id), (stay_id, scheduled_at)",
-    "notes": "",
-    "status": "DESIGNED_REQUIRES_MIGRATION_REVIEW"
+    "notes": "`stay_id` waits for inpatient stays.",
+    "status": "IMPLEMENTED"
   },
   {
     "id": "SL-DB-086",
@@ -6104,8 +6110,8 @@
     ],
     "common_columns": ["id", "created_at", "updated_at"],
     "constraints": "Unique (record_id); Check: (status = 'completed') = (reconciled_at is not null); Index: (encounter_id), (reviewer_id)",
-    "notes": "",
-    "status": "DESIGNED_REQUIRES_MIGRATION_REVIEW"
+    "notes": "The version is the one of the record.",
+    "status": "IMPLEMENTED"
   },
   {
     "id": "SL-DB-087",
@@ -6171,7 +6177,7 @@
     "common_columns": ["id", "created_at", "updated_at"],
     "constraints": "Check: status <> 'overridden' or override_reason is not null; Check: (status = 'open') = (reviewed_at is null); Index: (prescription_id), (prescription_item_id), (reviewer_id)",
     "notes": "",
-    "status": "DESIGNED_REQUIRES_MIGRATION_REVIEW"
+    "status": "IMPLEMENTED"
   },
   {
     "id": "SL-DB-088",
@@ -6237,7 +6243,7 @@
     "common_columns": ["id", "created_at", "updated_at"],
     "constraints": "Unique (prescription_item_id) when status = 'requested'; Index: (answered_by), (pharmacy_workspace_id), (prescription_item_id), (requested_by)",
     "notes": "",
-    "status": "DESIGNED_REQUIRES_MIGRATION_REVIEW"
+    "status": "IMPLEMENTED"
   },
   {
     "id": "SL-DB-264",
@@ -6291,7 +6297,7 @@
     "common_columns": ["id", "created_at", "updated_at"],
     "constraints": "Index: (prescription_item_id), (reconciliation_id)",
     "notes": "",
-    "status": "DESIGNED_REQUIRES_MIGRATION_REVIEW"
+    "status": "IMPLEMENTED"
   },
   {
     "id": "SL-DB-089",

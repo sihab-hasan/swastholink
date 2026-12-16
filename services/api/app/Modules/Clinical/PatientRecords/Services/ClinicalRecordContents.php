@@ -30,6 +30,8 @@ use App\Modules\Clinical\Referrals\Models\Referral;
 use App\Modules\Clinical\Referrals\Resources\ReferralResource;
 use App\Modules\Diagnostics\DiagnosticResults\Models\DiagnosticReport;
 use App\Modules\Diagnostics\DiagnosticResults\Resources\DiagnosticReportResource;
+use App\Modules\MedicationManagement\MedicationReconciliation\Models\MedicationReconciliation;
+use App\Modules\MedicationManagement\MedicationReconciliation\Resources\MedicationReconciliationResource;
 use App\Modules\MedicationManagement\Prescriptions\Models\Prescription;
 use App\Modules\MedicationManagement\Prescriptions\Resources\PrescriptionResource;
 
@@ -74,6 +76,7 @@ final class ClinicalRecordContents
             ClinicalRecordKind::Immunization => [new Immunization, ImmunizationResource::class],
             ClinicalRecordKind::CarePlan => [new CarePlan, CarePlanResource::class],
             ClinicalRecordKind::Referral => [new Referral, ReferralResource::class],
+            ClinicalRecordKind::MedicationReconciliation => [new MedicationReconciliation, MedicationReconciliationResource::class],
         };
     }
 }

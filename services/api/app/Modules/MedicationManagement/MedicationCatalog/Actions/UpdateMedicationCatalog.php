@@ -2,5 +2,16 @@
 
 declare(strict_types=1);
 
-// PLANNED: MedicationManagement/MedicationCatalog/Actions/UpdateMedicationCatalog. No executable implementation; contract, access rules and schema require review.
-// API: SL-API-266
+namespace App\Modules\MedicationManagement\MedicationCatalog\Actions;
+
+use App\Modules\MedicationManagement\MedicationCatalog\Models\MedicationCatalog;
+use App\Modules\MedicationManagement\MedicationCatalog\Requests\UpdateMedicationCatalogRequest;
+
+/** Call inside a transaction. */
+final class UpdateMedicationCatalog
+{
+    public function handle(UpdateMedicationCatalogRequest $request, MedicationCatalog $medication): void
+    {
+        $medication->changeAtVersion($request->integer('version'), $request->attributesToSave());
+    }
+}

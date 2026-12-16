@@ -19,4 +19,5 @@ enum ClinicalRecordKind: string
     case Immunization = 'immunization';
     case CarePlan = 'care_plan';
     case Referral = 'referral';
+    case MedicationReconciliation = 'medication_reconciliation';
 }

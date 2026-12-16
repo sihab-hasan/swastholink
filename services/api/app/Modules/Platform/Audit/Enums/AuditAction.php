@@ -141,6 +141,9 @@ enum AuditAction: string
     case PrivacyPreferenceCreate = 'privacy_preference.create';
     case PrivacyPreferenceUpdate = 'privacy_preference.update';
     case DataSubjectRequestCreate = 'data_subject_request.create';
+    case MedicationCreate = 'medication.create';
+    case MedicationUpdate = 'medication.update';
+    case MedicationReconciliationComplete = 'clinical.medication_reconciliation.complete';
     case CareProgramCreate = 'care_program.create';
     case CareProgramActivate = 'care_program.activate';
     case CareProgramClose = 'care_program.close';
@@ -177,7 +180,8 @@ enum AuditAction: string
             self::CareRead, self::CareWrite => 'care_operation',
             self::ClinicalRecordAccess, self::ClinicalRecordCreate, self::ClinicalRecordAmend, self::ClinicalEncounterComplete,
             self::ClinicalCarePlanActivate, self::ClinicalCarePlanHold, self::ClinicalCarePlanComplete, self::ClinicalCarePlanCancel,
-            self::ClinicalReferralAccept, self::ClinicalReferralDecline, self::ClinicalReferralComplete, self::ClinicalReferralCancel => 'clinical_record',
+            self::ClinicalReferralAccept, self::ClinicalReferralDecline, self::ClinicalReferralComplete, self::ClinicalReferralCancel,
+            self::MedicationReconciliationComplete => 'clinical_record',
             self::DepartmentCreate, self::DepartmentUpdate => 'department',
             self::EmergencyAccessGrant, self::EmergencyAccessEnd => 'emergency_access',
             self::FinanceTransactionRecord => 'financial_transaction',
@@ -192,6 +196,7 @@ enum AuditAction: string
             self::ProviderProfileCreate, self::ProviderProfileUpdate => 'provider_profile',
             self::PrivacyPreferenceCreate, self::PrivacyPreferenceUpdate => 'privacy_preference',
             self::DataSubjectRequestCreate => 'data_subject_request',
+            self::MedicationCreate, self::MedicationUpdate => 'medication',
             self::CareProgramCreate, self::CareProgramActivate, self::CareProgramClose => 'care_program',
             self::RetentionRuleActivate, self::RetentionRuleRetire => 'retention_rule',
             default => 'user',

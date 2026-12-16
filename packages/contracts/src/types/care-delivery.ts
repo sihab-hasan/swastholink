@@ -1,5 +1,5 @@
 /** Fields every care record has. `version` goes back with each status change. */
-interface CareRecord<TStatus extends string> {
+export interface CareRecord<TStatus extends string> {
   readonly id: string
   readonly status: TStatus
   readonly version: number
@@ -257,4 +257,22 @@ export interface CareTransition extends CareRecord<
 export interface CreateCareTransitionRequest {
   readonly episodeId: string
   readonly toWorkspaceId: string
+}
+
+/** One dose the care team helps the patient to take. */
+export interface MedicationSupportTask extends EpisodeRecord<
+  "due" | "taken" | "missed" | "skipped"
+> {
+  readonly prescriptionItemId: string
+  readonly medicationName: string
+  readonly doseText: string
+  readonly dueAt: string
+  readonly confirmedAt: string | null
+  readonly confirmedByProfessionalId: string | null
+}
+
+export interface CreateMedicationSupportTaskRequest {
+  readonly episodeId: string
+  readonly prescriptionItemId: string
+  readonly dueAt: string
 }

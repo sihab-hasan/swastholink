@@ -2,5 +2,19 @@
 
 declare(strict_types=1);
 
-// PLANNED: CareDelivery/MedicationSupport/Requests/StoreMedicationSupportTaskRequest. No executable implementation; contract, access rules and schema require review.
-// API: SL-API-221
+namespace App\Modules\CareDelivery\MedicationSupport\Requests;
+
+use App\Modules\CareDelivery\CareEpisodes\Requests\CareRecordRequest;
+use App\Shared\Http\Timestamp;
+
+final class StoreMedicationSupportTaskRequest extends CareRecordRequest
+{
+    public function rules(): array
+    {
+        return [
+            'episodeId' => ['required', 'uuid'],
+            'prescriptionItemId' => ['required', 'uuid'],
+            'dueAt' => ['required', ...Timestamp::RULES, 'after:-1 day'],
+        ];
+    }
+}

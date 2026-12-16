@@ -2,5 +2,17 @@
 
 declare(strict_types=1);
 
-// PLANNED: MedicationManagement/MedicationCatalog/Policies/MedicationCatalogPolicy. No executable implementation; contract, access rules and schema require review.
-// API: SL-API-263, SL-API-264, SL-API-265, SL-API-266
+namespace App\Modules\MedicationManagement\MedicationCatalog\Policies;
+
+use App\Modules\Platform\Authorization\Services\CapabilityResolver;
+use App\Modules\Platform\Identity\Models\User;
+
+final class MedicationCatalogPolicy
+{
+    public function __construct(private CapabilityResolver $capabilities) {}
+
+    public function manage(User $actor): bool
+    {
+        return $this->capabilities->hasPlatformCapability($actor, 'catalog.manage');
+    }
+}

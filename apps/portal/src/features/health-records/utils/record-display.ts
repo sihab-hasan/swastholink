@@ -22,6 +22,7 @@ export const recordKindLabels = {
   immunization: "Immunization",
   care_plan: "Care plan",
   referral: "Referral",
+  medication_reconciliation: "Medicine review",
 } as const satisfies Readonly<Record<ClinicalRecordKind, string>>
 
 export const recordStatusDisplay = {

@@ -1,10 +1,11 @@
 {
   "domain": "CareDelivery",
   "module": "MedicationSupport",
-  "publicApiStatus": "planned",
+  "publicApiStatus": "served",
   "existingPhpFiles": [
     "Actions/CreateMedicationSupportTask.php",
     "Controllers/MedicationSupportTaskController.php",
+    "Enums/MedicationSupportStatus.php",
     "Models/MedicationSupportTask.php",
     "Policies/MedicationSupportTaskPolicy.php",
     "Queries/MedicationSupportTaskQuery.php",

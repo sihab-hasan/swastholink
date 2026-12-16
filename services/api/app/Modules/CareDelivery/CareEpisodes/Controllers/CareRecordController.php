@@ -45,7 +45,9 @@ abstract class CareRecordController
         $filters = $request->validate([
             'workspaceId' => ['sometimes', 'nullable', 'uuid'],
             'patientId' => ['sometimes', 'nullable', 'uuid'],
-            'episodeId' => $model->isFillable('episode_id') ? ['sometimes', 'nullable', 'uuid'] : ['prohibited'],
+            'episodeId' => ['prohibited'],
+            'prescriptionId' => ['prohibited'],
+            ...array_fill_keys($this->records->linkNames($model), ['sometimes', 'nullable', 'uuid']),
             'status' => $status === null ? ['prohibited'] : ['sometimes', 'nullable', Rule::enum($status)],
         ]);
         $page = $this->records->paginate($user, $filters, Page::size($request));

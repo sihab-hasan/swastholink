@@ -74,11 +74,22 @@ final class ConsentEvaluationService
     /** Whether the user may add a record of this kind for the workspace, or correct the given one. */
     public function mayWrite(User $user, string $patientId, string $workspaceId, ClinicalRecordKind $kind, ?string $recordId = null): bool
     {
+        return $this->allows(ConsentAction::Write, $user, $patientId, $workspaceId, $kind, $recordId);
+    }
+
+    /** Whether the user may read records of this kind, or the given one, in the name of the workspace. */
+    public function mayRead(User $user, string $patientId, string $workspaceId, ClinicalRecordKind $kind, ?string $recordId = null): bool
+    {
+        return $this->allows(ConsentAction::Read, $user, $patientId, $workspaceId, $kind, $recordId);
+    }
+
+    private function allows(ConsentAction $action, User $user, string $patientId, string $workspaceId, ClinicalRecordKind $kind, ?string $recordId): bool
+    {
         // A consent given to one workspace cannot be used to write in the name of another.
         return in_array($workspaceId, $this->providers->workspaceIds($user), true)
             && $this->activeFor($user)->where('patient_id', $patientId)
                 ->where(fn ($q) => $q->where('recipient_workspace_id', $workspaceId)->orWhere('recipient_user_id', $user->id))
-                ->whereHas('scopes', fn ($scope) => $scope->where('action', ConsentAction::Write)->where(fn ($q) => $q
+                ->whereHas('scopes', fn ($scope) => $scope->where('action', $action)->where(fn ($q) => $q
                     ->where('record_kind', $kind)
                     ->when($recordId !== null, fn ($one) => $one->orWhere('record_id', $recordId))))
                 ->exists();

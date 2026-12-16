@@ -64,6 +64,13 @@ import { createDiagnosticsTestsEndpoints } from "./endpoints/diagnostics/tests"
 import { createDiagnosticsOrdersEndpoints } from "./endpoints/diagnostics/orders"
 import { createDiagnosticsResultsEndpoints } from "./endpoints/diagnostics/results"
 import { createMedicationPrescriptionsEndpoints } from "./endpoints/medication-management/prescriptions"
+import { createMedicationCatalogEndpoints } from "./endpoints/medication-management/catalog"
+import { createMedicationDispensingEndpoints } from "./endpoints/medication-management/dispensing"
+import { createMedicationAdministrationEndpoints } from "./endpoints/medication-management/administration"
+import { createMedicationReconciliationEndpoints } from "./endpoints/medication-management/reconciliation"
+import { createMedicationSafetyEndpoints } from "./endpoints/medication-management/safety"
+import { createMedicationRefillsEndpoints } from "./endpoints/medication-management/refills"
+import { createCareMedicationSupportEndpoints } from "./endpoints/care-delivery/medication-support"
 import { createHealthcareDiscoveryEndpoints } from "./endpoints/healthcare-access/discovery"
 import { createHealthcareServicesEndpoints } from "./endpoints/healthcare-access/services"
 import { createHealthcarePackagesEndpoints } from "./endpoints/healthcare-access/packages"
@@ -194,6 +201,7 @@ export function createClient(config: ApiClientConfig) {
       appointments: createCareAppointmentsEndpoints(transport),
       scheduling: createCareSchedulingEndpoints(transport),
       consultations: createCareConsultationsEndpoints(transport),
+      medicationSupport: createCareMedicationSupportEndpoints(transport),
       coordination: createCareCoordinationEndpoints(transport),
       programs: createCareProgramsEndpoints(transport),
       enrollments: createCareEnrollmentsEndpoints(transport),
@@ -215,6 +223,12 @@ export function createClient(config: ApiClientConfig) {
     },
     medicationManagement: {
       prescriptions: createMedicationPrescriptionsEndpoints(transport),
+      catalog: createMedicationCatalogEndpoints(transport),
+      dispensing: createMedicationDispensingEndpoints(transport),
+      administration: createMedicationAdministrationEndpoints(transport),
+      reconciliation: createMedicationReconciliationEndpoints(transport),
+      safety: createMedicationSafetyEndpoints(transport),
+      refills: createMedicationRefillsEndpoints(transport),
     },
     healthcareAccess: {
       discovery: createHealthcareDiscoveryEndpoints(transport),

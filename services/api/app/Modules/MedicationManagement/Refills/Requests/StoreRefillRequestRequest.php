@@ -2,5 +2,14 @@
 
 declare(strict_types=1);
 
-// PLANNED: MedicationManagement/Refills/Requests/StoreRefillRequestRequest. No executable implementation; contract, access rules and schema require review.
-// API: SL-API-286
+namespace App\Modules\MedicationManagement\Refills\Requests;
+
+use App\Modules\CareDelivery\CareEpisodes\Requests\CareRecordRequest;
+
+final class StoreRefillRequestRequest extends CareRecordRequest
+{
+    public function rules(): array
+    {
+        return ['prescriptionItemId' => ['required', 'uuid'], 'pharmacyWorkspaceId' => ['sometimes', 'nullable', 'uuid']];
+    }
+}

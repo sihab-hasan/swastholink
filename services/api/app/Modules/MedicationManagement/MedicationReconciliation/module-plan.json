@@ -1,10 +1,13 @@
 {
   "domain": "MedicationManagement",
   "module": "MedicationReconciliation",
-  "publicApiStatus": "planned",
+  "publicApiStatus": "served",
   "existingPhpFiles": [
+    "Actions/CompleteMedicationReconciliation.php",
     "Actions/CreateMedicationReconciliation.php",
     "Controllers/MedicationReconciliationController.php",
+    "Enums/MedicationReconciliationStatus.php",
+    "Enums/ReconciliationPoint.php",
     "Models/MedicationReconciliation.php",
     "Models/MedicationReconciliationItem.php",
     "Policies/MedicationReconciliationPolicy.php",
