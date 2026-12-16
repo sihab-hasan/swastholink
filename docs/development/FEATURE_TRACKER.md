@@ -21,13 +21,13 @@ Nothing is marked Done yet.
 
 | Area                                | Now | Full v1.0 | Left |
 | ----------------------------------- | --- | --------- | ---- |
-| Business API operations served      | 461 | 1055      | 594  |
-| Modules with every operation served | 86  | 215       | 129  |
+| Business API operations served      | 479 | 1055      | 576  |
+| Modules with every operation served | 89  | 215       | 126  |
 | Page files that exist               | 465 | 465       | 0    |
 | Pages connected to real data        | 78  | 465       | 387  |
 | AI service operations enabled       | 0   | 18        | 18   |
 
-Every module has a folder, but 121 of the 215 are still [planned module folders](DEVELOPMENT_GUIDE.md#planned-module-folders) and are not progress.
+Every module has a folder, but 118 of the 215 are still [planned module folders](DEVELOPMENT_GUIDE.md#planned-module-folders) and are not progress.
 
 Some pages are static or only link to others, so not all 465 need real data. `Platform/Participation` and `Platform/Security` have no active operation of their own.
 
@@ -281,9 +281,9 @@ Issues: 10: [#58](https://github.com/sihab-hasan/swastholink/issues/58), [#59](h
 | 51     | Referrals          | `Clinical`       | 7/7 | API only    | 30          |
 | 52     | Care Plans         | `Clinical`       | 8/8 | API only    | 47          |
 | 53     | Health Graph       | `PersonalHealth` | 1/1 | API only    | 47          |
-| 54     | Health Monitoring  | `PersonalHealth` | 0/7 | Not started | 46          |
-| 55     | Preventive Health  | `PersonalHealth` | 0/6 | Not started | 49          |
-| 56     | Maternal Health    | `PersonalHealth` | 0/5 | Not started | 52          |
+| 54     | Health Monitoring  | `PersonalHealth` | 7/7 | API only    | 46          |
+| 55     | Preventive Health  | `PersonalHealth` | 6/6 | API only    | 49          |
+| 56     | Maternal Health    | `PersonalHealth` | 5/5 | API only    | 52          |
 
 ### Diagnostics
 

@@ -32,6 +32,9 @@ import { createPersonalHealthProfileEndpoints } from "./endpoints/personal-healt
 import { createPersonalHealthTimelineEndpoints } from "./endpoints/personal-health/timeline"
 import { createPersonalHealthGraphEndpoints } from "./endpoints/personal-health/graph"
 import { createPersonalHealthPassportEndpoints } from "./endpoints/personal-health/passport"
+import { createPersonalHealthMonitoringEndpoints } from "./endpoints/personal-health/monitoring"
+import { createPersonalHealthPreventiveEndpoints } from "./endpoints/personal-health/preventive"
+import { createPersonalHealthMaternalEndpoints } from "./endpoints/personal-health/maternal"
 import { createPersonalHealthFamilyEndpoints } from "./endpoints/personal-health/family"
 import { createClinicalRecordsEndpoints } from "./endpoints/clinical/records"
 import { createClinicalEncountersEndpoints } from "./endpoints/clinical/encounters"
@@ -192,6 +195,9 @@ export function createClient(config: ApiClientConfig) {
       timeline: createPersonalHealthTimelineEndpoints(transport),
       graph: createPersonalHealthGraphEndpoints(transport),
       passport: createPersonalHealthPassportEndpoints(transport),
+      monitoring: createPersonalHealthMonitoringEndpoints(transport),
+      preventive: createPersonalHealthPreventiveEndpoints(transport),
+      maternal: createPersonalHealthMaternalEndpoints(transport),
       family: createPersonalHealthFamilyEndpoints(transport),
     },
     clinical: {

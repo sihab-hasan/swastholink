@@ -1,5 +1,13 @@
 # Product implementation and release status
 
+## Personal health APIs, 17 December 2026
+
+Three modules of `PersonalHealth` are served with typed client calls: monitoring at home, preventive care and pregnancy care (18 operations). The rules are in the [contracts](../api/API_CONTRACTS.md#personal-health).
+
+**No tests were added to the repository for these operations; the owner set them aside.** A temporary script, not kept, called every new route as allowed and refused users on SQLite and on a disposable PostgreSQL 17 database. The migration was applied, rolled back and applied again there. No shared or hosted database was changed.
+
+Not built or not checked: lasting tests, pages, a browser check, the restricted database role, and review by a doctor. Nobody is alerted about a dangerous reading or reminded of a due date, and a wrong reading cannot be removed.
+
 ## Stock APIs, 17 December 2026
 
 Four modules of `SupplyChain` are served with typed client calls: products, warehouses, batches and inventory with stock counts (21 operations). Dispensing can now take medicine from a batch, and puts it back when the entry was wrong. The rules are in the [contracts](../api/API_CONTRACTS.md#stock).

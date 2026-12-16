@@ -1135,7 +1135,7 @@ State: designed, no migration yet. Which workspace registered the patient, with 
 
 #### `health_monitoring_plans` — HealthMonitoring
 
-State: designed, no migration yet.
+State: in the code today.
 
 | Column           | Type            | Nullable | Reference / rule                                        |
 | ---------------- | --------------- | -------- | ------------------------------------------------------- |
@@ -1155,12 +1155,13 @@ State: designed, no migration yet.
 **Constraints / indexes:**
 
 - Unique (patient_id, workspace_id, metric_code) when status = 'active'
-- Check: `target_high >= target_low`
+- Check: target_high >= target_low
 - Index: (ordered_by), (patient_id), (workspace_id)
+- Check: ends_on >= starts_on
 
 #### `preventive_health_plans` — PreventiveHealth
 
-State: designed, no migration yet.
+State: in the code today.
 
 | Column                | Type           | Nullable | Reference / rule                                        |
 | --------------------- | -------------- | -------- | ------------------------------------------------------- |
@@ -1179,7 +1180,7 @@ State: designed, no migration yet.
 
 #### `maternal_health_episodes` — MaternalHealth
 
-State: designed, no migration yet.
+State: in the code today.
 
 | Column                 | Type          | Nullable | Reference / rule                                        |
 | ---------------------- | ------------- | -------- | ------------------------------------------------------- |
@@ -1197,7 +1198,7 @@ State: designed, no migration yet.
 **Constraints / indexes:**
 
 - Unique (patient_id) when status = 'active'
-- Check: `(status = 'active') = (ended_on is null)`
+- Check: (status = 'active') = (ended_on is null)
 - Index: (lead_professional_id), (patient_id), (workspace_id)
 
 #### `health_passports` — HealthPassport
@@ -1231,12 +1232,12 @@ State: in the code today. The records inside a passport, with their version at t
 
 #### `health_measurements` — HealthMonitoring
 
-State: designed, no migration yet. Readings the patient takes at home, for example blood pressure (`value_second` is the lower number). Kept apart from clinical observations and labelled as reported by the patient.
+State: in the code today. Readings the patient takes at home, for example blood pressure (`value_second` is the lower number). Kept apart from clinical observations and labelled as reported by the patient. A reading belongs to a plan and cannot be changed or removed.
 
 | Column          | Type            | Nullable | Reference / rule                  |
 | --------------- | --------------- | -------- | --------------------------------- |
 | `patient_id`    | `uuid`          | No       | FK → `patients.id`                |
-| `plan_id`       | `uuid`          | Yes      | FK → `health_monitoring_plans.id` |
+| `plan_id`       | `uuid`          | No       | FK → `health_monitoring_plans.id` |
 | `metric_code`   | `varchar(64)`   | No       | —                                 |
 | `value_numeric` | `numeric(18,6)` | No       | —                                 |
 | `value_second`  | `numeric(18,6)` | Yes      | —                                 |
@@ -1245,11 +1246,10 @@ State: designed, no migration yet. Readings the patient takes at home, for examp
 | `recorded_by`   | `uuid`          | No       | FK → `users.id`                   |
 | `source`        | `varchar(16)`   | No       | Allowed: `manual`, `device`       |
 | `device_label`  | `varchar(120)`  | Yes      | —                                 |
-| `retracted_at`  | `timestamptz`   | Yes      | —                                 |
 
 **Constraints / indexes:**
 
-- Index: (patient_id, metric_code, measured_at), (plan_id), (recorded_by)
+- Index: (patient_id, metric_code, measured_at), (plan_id, measured_at), (recorded_by)
 
 ### Clinical
 

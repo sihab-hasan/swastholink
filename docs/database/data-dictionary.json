@@ -2557,9 +2557,9 @@
       }
     ],
     "common_columns": ["id", "created_at", "updated_at"],
-    "constraints": "Unique (patient_id, workspace_id, metric_code) when status = 'active'; Check: target_high >= target_low; Index: (ordered_by), (patient_id), (workspace_id)",
+    "constraints": "Unique (patient_id, workspace_id, metric_code) when status = 'active'; Check: target_high >= target_low; Index: (ordered_by), (patient_id), (workspace_id); Check: ends_on >= starts_on",
     "notes": "",
-    "status": "DESIGNED_REQUIRES_MIGRATION_REVIEW"
+    "status": "IMPLEMENTED"
   },
   {
     "id": "SL-DB-037",
@@ -2619,7 +2619,7 @@
     "common_columns": ["id", "created_at", "updated_at"],
     "constraints": "Index: (completed_record_id), (patient_id, due_on), (workspace_id)",
     "notes": "",
-    "status": "DESIGNED_REQUIRES_MIGRATION_REVIEW"
+    "status": "IMPLEMENTED"
   },
   {
     "id": "SL-DB-038",
@@ -2691,7 +2691,7 @@
     "common_columns": ["id", "created_at", "updated_at"],
     "constraints": "Unique (patient_id) when status = 'active'; Check: (status = 'active') = (ended_on is null); Index: (lead_professional_id), (patient_id), (workspace_id)",
     "notes": "",
-    "status": "DESIGNED_REQUIRES_MIGRATION_REVIEW"
+    "status": "IMPLEMENTED"
   },
   {
     "id": "SL-DB-257",
@@ -2768,7 +2768,7 @@
       {
         "column": "plan_id",
         "type": "uuid",
-        "nullable": "Yes",
+        "nullable": "No",
         "rule": "FK → `health_monitoring_plans.id`"
       },
       {
@@ -2818,18 +2818,12 @@
         "type": "varchar(120)",
         "nullable": "Yes",
         "rule": "—"
-      },
-      {
-        "column": "retracted_at",
-        "type": "timestamptz",
-        "nullable": "Yes",
-        "rule": "—"
       }
     ],
     "common_columns": ["id", "created_at", "updated_at"],
-    "constraints": "Index: (patient_id, metric_code, measured_at), (plan_id), (recorded_by)",
-    "notes": "Readings the patient takes at home, for example blood pressure (`value_second` is the lower number). Kept apart from clinical observations and labelled as reported by the patient.",
-    "status": "DESIGNED_REQUIRES_MIGRATION_REVIEW"
+    "constraints": "Index: (patient_id, metric_code, measured_at), (plan_id, measured_at), (recorded_by)",
+    "notes": "Readings the patient takes at home, for example blood pressure (`value_second` is the lower number). Kept apart from clinical observations and labelled as reported by the patient. A reading belongs to a plan and cannot be changed or removed.",
+    "status": "IMPLEMENTED"
   },
   {
     "id": "SL-DB-039",
