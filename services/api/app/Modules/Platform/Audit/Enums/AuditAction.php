@@ -109,6 +109,11 @@ enum AuditAction: string
     case ClinicalReferralComplete = 'clinical.referral.complete';
     case ClinicalReferralCancel = 'clinical.referral.cancel';
     case HealthPassportGenerate = 'health.passport.generate';
+    case DocumentUpload = 'document.upload';
+    case DocumentExtractionCreate = 'document.extraction.create';
+    case DocumentExtractionReview = 'document.extraction.review';
+    case DocumentArchive = 'document.archive';
+    case DocumentDownload = 'document.download';
     case RecordShareCreate = 'record.share.create';
     case RecordShareRevoke = 'record.share.revoke';
     case RecordShareOpen = 'record.share.open';
@@ -163,6 +168,7 @@ enum AuditAction: string
             self::OnboardingPatient, self::PatientCreate, self::PatientUpdate, self::HealthPassportGenerate => 'patient',
             self::ConnectionRequest, self::ConnectionAccept, self::ConnectionReject, self::ConnectionEnd => 'patient_connection',
             self::ConsentRequest, self::ConsentGrant, self::ConsentDeny, self::ConsentRevoke => 'consent',
+            self::DocumentUpload, self::DocumentArchive, self::DocumentDownload, self::DocumentExtractionCreate, self::DocumentExtractionReview => 'document',
             self::RecordShareCreate, self::RecordShareRevoke, self::RecordShareOpen => 'record_share',
             self::IntegrationSystemCreate, self::IntegrationSystemUpdate, self::IntegrationSystemDisable => 'external_system',
             self::IntegrationConnectionCreate, self::IntegrationConnectionActivate, self::IntegrationConnectionRevoke, self::SynchronizationRetry => 'system_connection',

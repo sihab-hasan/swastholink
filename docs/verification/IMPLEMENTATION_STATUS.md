@@ -1,12 +1,14 @@
 # Product implementation and release status
 
-## Notifications API, 16 December 2026
+## Private documents and synthetic OCR, 16 December 2026
 
-`GET /api/v1/shared-services/notifications`, `GET .../{id}` and `POST .../{id}/read` are served, with typed client calls. Consent requests and their answers, and appointment changes by a provider, create a notification in the same transaction. `NotificationTest` covers own list, filters and reading; another user (404); a signed-out visitor (401); each event; text without names or health details; and a failed notification undoing its change. The shared services routes were mounted without the browser session; they now use the web group, and a test checks this for every signed-in route.
+After approval, the patient document page can locate literal text in the reviewed version, including corrections. Search stays in browser memory, counts matching lines and highlights one line at a time. No query goes to a provider or server. Pending and rejected suggestions have no search controls. Portal verification passed 82 tests with one todo, lint and type checking. Remove the ReviewedText component usage to roll back the display change. No API or migration changes are required.
 
-The full SQLite suite passed 842 tests and skipped 43. The notification, consent, provider care and booking tests also passed on a disposable PostgreSQL 16 database (56 passed, 1 skipped), where `2026_12_16_000002_create_notifications_table.php` was rolled back and applied again. No shared or hosted database was changed.
+The local mounted Web, Portal, Laravel and FastAPI stack passed the upload, quarantine, document list, archive and patient correction browser flows at a 375-pixel viewport. The original review image was seeded as clean in an isolated SQLite database. A separate Laravel run with signed ClamAV 1.5.5 and current signatures marked a benign synthetic image clean. The actual local OCR engine produced the draft and the reviewed correction persisted across a reload. A direct-origin upload without a CSRF token was refused. Laravel verified cross-patient download and review denial, private download headers, archived-file retention and the absence of clinical writes.
 
-Not built or not checked: the four notification pages, settings, email and SMS, a browser check, the restricted database role and review. Apply the migration and the runtime grants before the new API code: without the table, consent and appointment changes fail.
+Laravel passed 856 tests with 41 skips. FastAPI passed 62 tests. Workspace lint, type checking, unit tests, five builds and 43 Node integration tests passed. The offline benchmark passed seven synthetic OCR fixtures. The ClamAV run exercised a benign image. Mocked verdicts covered failed and refused scans. PostgreSQL CI, hosted release verification, and independent pull request review remain. AI stays disabled in deployed environments.
+
+Rollback of the synthetic OCR adapter uses `AI_ENABLED=false` in Laravel and `AI_MODE=disabled` in FastAPI. Any migration rollback that drops these tables requires an owner review of retained documents and reviews before execution.
 
 ## Account and admin browser check, 16 December 2026
 
