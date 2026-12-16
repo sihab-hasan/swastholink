@@ -1,5 +1,13 @@
 # Product implementation and release status
 
+## Communication and clinical safety APIs, 17 December 2026
+
+Four modules are served with typed client calls: communication preferences, messaging, support with contact messages, and clinical safety (26 operations). With them every wave 2 module that has a contract is served. The rules are in the [contracts](../api/API_CONTRACTS.md#communication-messages-and-support). Administrators get the new capability `support.manage`.
+
+**No tests were added to the repository for these operations; the owner set them aside.** A temporary script, not kept, called every new route as allowed and refused users on SQLite and on a disposable PostgreSQL 17 database. The migration was applied, rolled back and applied again there. No shared or hosted database was changed.
+
+Not built or not checked: lasting tests, pages, a browser check, the restricted database role, and email or SMS. The limit on public contact messages counts by network address; whether the hosted rewrite gives each visitor their own address was not checked, so visitors could share one limit. Nobody is notified of a support answer, and nothing deletes old contact messages.
+
 ## Personal health APIs, 17 December 2026
 
 Three modules of `PersonalHealth` are served with typed client calls: monitoring at home, preventive care and pregnancy care (18 operations). The rules are in the [contracts](../api/API_CONTRACTS.md#personal-health).

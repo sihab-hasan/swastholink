@@ -5485,17 +5485,16 @@ State: designed, no migration yet.
 
 #### `clinical_safety_cases` — ClinicalSafety
 
-State: designed, no migration yet.
+State: in the code today. `incident_id` and `risk_id` wait for the incident and risk tables of wave 6.
 
 | Column         | Type           | Nullable | Reference / rule                                        |
 | -------------- | -------------- | -------- | ------------------------------------------------------- |
-| `workspace_id` | `uuid`         | Yes      | FK → `workspaces.id`                                    |
-| `incident_id`  | `uuid`         | Yes      | FK → `incidents.id`                                     |
-| `risk_id`      | `uuid`         | Yes      | FK → `risk_register.id`                                 |
+| `workspace_id` | `uuid`         | No       | FK → `workspaces.id`                                    |
 | `record_id`    | `uuid`         | Yes      | FK → `patient_records.id`                               |
 | `title`        | `varchar(200)` | No       | —                                                       |
 | `hazard`       | `text`         | No       | —                                                       |
 | `mitigation`   | `text`         | Yes      | —                                                       |
+| `written_by`   | `uuid`         | No       | FK → `users.id`                                         |
 | `approved_by`  | `uuid`         | Yes      | FK → `users.id`                                         |
 | `approved_at`  | `timestamptz`  | Yes      | —                                                       |
 | `status`       | `varchar(16)`  | No       | Allowed: `draft`, `in_review`, `approved`, `closed`     |
@@ -5503,8 +5502,9 @@ State: designed, no migration yet.
 
 **Constraints / indexes:**
 
-- Check: `(approved_at is null) = (approved_by is null)`
-- Index: (approved_by), (incident_id), (record_id), (risk_id), (workspace_id)
+- Check: (approved_at is null) = (approved_by is null)
+- Check: approved_by <> written_by
+- Index: (approved_by), (record_id), (workspace_id), (written_by)
 
 #### `incidents` — IncidentManagement
 
@@ -5892,7 +5892,7 @@ State: designed, no migration yet.
 
 #### `communication_preferences` — Communication
 
-State: designed, no migration yet. Security messages cannot be turned off.
+State: in the code today. Security messages cannot be turned off. Only choices are stored: without one, in-app is on and the other channels are off.
 
 | Column     | Type          | Nullable | Reference / rule                                                          |
 | ---------- | ------------- | -------- | ------------------------------------------------------------------------- |
@@ -5900,11 +5900,11 @@ State: designed, no migration yet. Security messages cannot be turned off.
 | `category` | `varchar(16)` | No       | Allowed: `appointments`, `results`, `billing`, `care`, `security`, `news` |
 | `channel`  | `varchar(16)` | No       | Allowed: `in_app`, `email`, `sms`                                         |
 | `enabled`  | `boolean`     | No       | Default `false`                                                           |
-| `version`  | `integer`     | No       | Goes up by one on every change; an old value is refused                   |
 
 **Constraints / indexes:**
 
 - Unique (user_id, category, channel)
+- Check: enabled or category <> 'security'
 
 #### `notifications` — Notifications
 
@@ -5925,16 +5925,16 @@ State: in the code today, changes designed. The text is built from the template 
 
 #### `message_threads` — Messaging
 
-State: designed, no migration yet.
+State: in the code today.
 
 | Column            | Type           | Nullable | Reference / rule                                        |
 | ----------------- | -------------- | -------- | ------------------------------------------------------- |
-| `workspace_id`    | `uuid`         | Yes      | FK → `workspaces.id`                                    |
-| `patient_id`      | `uuid`         | Yes      | FK → `patients.id`                                      |
+| `workspace_id`    | `uuid`         | No       | FK → `workspaces.id`                                    |
+| `patient_id`      | `uuid`         | No       | FK → `patients.id`                                      |
 | `appointment_id`  | `uuid`         | Yes      | FK → `appointments.id`                                  |
-| `subject`         | `varchar(200)` | Yes      | —                                                       |
+| `subject`         | `varchar(200)` | No       | —                                                       |
 | `status`          | `varchar(16)`  | No       | Allowed: `open`, `closed`                               |
-| `last_message_at` | `timestamptz`  | Yes      | —                                                       |
+| `last_message_at` | `timestamptz`  | No       | —                                                       |
 | `version`         | `integer`      | No       | Goes up by one on every change; an old value is refused |
 
 **Constraints / indexes:**
@@ -5943,15 +5943,14 @@ State: designed, no migration yet.
 
 #### `message_participants` — Messaging
 
-State: designed, no migration yet.
+State: in the code today.
 
-| Column         | Type          | Nullable | Reference / rule                                        |
-| -------------- | ------------- | -------- | ------------------------------------------------------- |
-| `thread_id`    | `uuid`        | No       | FK → `message_threads.id`                               |
-| `user_id`      | `uuid`        | No       | FK → `users.id`                                         |
-| `status`       | `varchar(16)` | No       | Allowed: `active`, `left`                               |
-| `last_read_at` | `timestamptz` | Yes      | —                                                       |
-| `version`      | `integer`     | No       | Goes up by one on every change; an old value is refused |
+| Column         | Type          | Nullable | Reference / rule          |
+| -------------- | ------------- | -------- | ------------------------- |
+| `thread_id`    | `uuid`        | No       | FK → `message_threads.id` |
+| `user_id`      | `uuid`        | No       | FK → `users.id`           |
+| `status`       | `varchar(16)` | No       | Allowed: `active`, `left` |
+| `last_read_at` | `timestamptz` | Yes      | —                         |
 
 **Constraints / indexes:**
 
@@ -5960,7 +5959,7 @@ State: designed, no migration yet.
 
 #### `messages` — Messaging
 
-State: designed, no migration yet. Not for emergencies. The page must say so.
+State: in the code today. A message never changes. Not for emergencies. The page must say so.
 
 | Column           | Type          | Nullable | Reference / rule              |
 | ---------------- | ------------- | -------- | ----------------------------- |
@@ -5968,7 +5967,6 @@ State: designed, no migration yet. Not for emergencies. The page must say so.
 | `sender_id`      | `uuid`        | No       | FK → `users.id`               |
 | `body_encrypted` | `text`        | No       | Encrypted before it is stored |
 | `sent_at`        | `timestamptz` | No       | —                             |
-| `retracted_at`   | `timestamptz` | Yes      | —                             |
 
 **Constraints / indexes:**
 
@@ -6057,7 +6055,7 @@ State: designed, no migration yet.
 
 #### `support_tickets` — Support
 
-State: designed, no migration yet.
+State: in the code today. Not assigned to one person yet: every support user sees all tickets.
 
 | Column          | Type           | Nullable | Reference / rule                                              |
 | --------------- | -------------- | -------- | ------------------------------------------------------------- |
@@ -6067,9 +6065,7 @@ State: designed, no migration yet.
 | `category`      | `varchar(64)`  | No       | —                                                             |
 | `subject`       | `varchar(200)` | No       | —                                                             |
 | `priority`      | `varchar(16)`  | No       | Allowed: `low`, `normal`, `high`, `urgent`                    |
-| `assigned_to`   | `uuid`         | Yes      | FK → `users.id`                                               |
 | `escalated_at`  | `timestamptz`  | Yes      | —                                                             |
-| `escalated_to`  | `uuid`         | Yes      | FK → `users.id`                                               |
 | `resolved_at`   | `timestamptz`  | Yes      | —                                                             |
 | `status`        | `varchar(16)`  | No       | Allowed: `open`, `waiting`, `escalated`, `resolved`, `closed` |
 | `version`       | `integer`      | No       | Goes up by one on every change; an old value is refused       |
@@ -6077,24 +6073,23 @@ State: designed, no migration yet.
 **Constraints / indexes:**
 
 - Unique (ticket_number)
-- Index: (assigned_to), (escalated_to), (requester_id), (status, priority, created_at), (workspace_id)
+- Index: (requester_id), (status, priority, created_at), (workspace_id)
 
 #### `support_messages` — Support
 
-State: designed, no migration yet.
+State: in the code today.
 
-| Column        | Type          | Nullable | Reference / rule          |
-| ------------- | ------------- | -------- | ------------------------- |
-| `ticket_id`   | `uuid`        | No       | FK → `support_tickets.id` |
-| `author_id`   | `uuid`        | No       | FK → `users.id`           |
-| `body`        | `text`        | No       | —                         |
-| `internal`    | `boolean`     | No       | Default `false`           |
-| `document_id` | `uuid`        | Yes      | FK → `documents.id`       |
-| `sent_at`     | `timestamptz` | No       | —                         |
+| Column      | Type          | Nullable | Reference / rule              |
+| ----------- | ------------- | -------- | ----------------------------- |
+| `ticket_id` | `uuid`        | No       | FK → `support_tickets.id`     |
+| `author_id` | `uuid`        | No       | FK → `users.id`               |
+| `body`      | `text`        | No       | Encrypted before it is stored |
+| `internal`  | `boolean`     | No       | Default `false`               |
+| `sent_at`   | `timestamptz` | No       | —                             |
 
 **Constraints / indexes:**
 
-- Index: (author_id), (document_id), (ticket_id, sent_at)
+- Index: (author_id), (ticket_id, sent_at)
 
 #### `notification_deliveries` — Notifications
 
@@ -6168,22 +6163,20 @@ State: in the code today. Tracks each file upload so an unfinished one can be fo
 
 #### `contact_messages` — Support
 
-State: designed, no migration yet. From the public contact and partner pages. Deleted after the approved period.
+State: in the code today. From the public contact and partner pages. Nothing deletes old messages yet; the period must be approved.
 
-| Column          | Type           | Nullable | Reference / rule                                          |
-| --------------- | -------------- | -------- | --------------------------------------------------------- |
-| `name`          | `varchar(150)` | No       | —                                                         |
-| `email`         | `varchar(254)` | No       | —                                                         |
-| `topic`         | `varchar(16)`  | No       | Allowed: `general`, `partner`, `press`, `career`, `other` |
-| `body`          | `text`         | No       | —                                                         |
-| `source_digest` | `char(64)`     | Yes      | —                                                         |
-| `ticket_id`     | `uuid`         | Yes      | FK → `support_tickets.id`                                 |
-| `status`        | `varchar(16)`  | No       | Allowed: `new`, `handled`, `spam`                         |
-| `version`       | `integer`      | No       | Goes up by one on every change; an old value is refused   |
+| Column    | Type           | Nullable | Reference / rule                                          |
+| --------- | -------------- | -------- | --------------------------------------------------------- |
+| `name`    | `varchar(150)` | No       | —                                                         |
+| `email`   | `varchar(254)` | No       | —                                                         |
+| `topic`   | `varchar(16)`  | No       | Allowed: `general`, `partner`, `press`, `career`, `other` |
+| `body`    | `text`         | No       | Encrypted before it is stored                             |
+| `status`  | `varchar(16)`  | No       | Allowed: `new`, `handled`, `spam`                         |
+| `version` | `integer`      | No       | Goes up by one on every change; an old value is refused   |
 
 **Constraints / indexes:**
 
-- Index: (ticket_id)
+- Index: (status, created_at)
 
 ## Security, indexes and lifecycle
 

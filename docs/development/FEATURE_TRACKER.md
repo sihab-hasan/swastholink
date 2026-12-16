@@ -21,13 +21,13 @@ Nothing is marked Done yet.
 
 | Area                                | Now | Full v1.0 | Left |
 | ----------------------------------- | --- | --------- | ---- |
-| Business API operations served      | 479 | 1055      | 576  |
-| Modules with every operation served | 89  | 215       | 126  |
+| Business API operations served      | 505 | 1055      | 550  |
+| Modules with every operation served | 93  | 215       | 122  |
 | Page files that exist               | 465 | 465       | 0    |
 | Pages connected to real data        | 78  | 465       | 387  |
 | AI service operations enabled       | 0   | 18        | 18   |
 
-Every module has a folder, but 118 of the 215 are still [planned module folders](DEVELOPMENT_GUIDE.md#planned-module-folders) and are not progress.
+Every module has a folder, but 114 of the 215 are still [planned module folders](DEVELOPMENT_GUIDE.md#planned-module-folders) and are not progress.
 
 Some pages are static or only link to others, so not all 465 need real data. `Platform/Participation` and `Platform/Security` have no active operation of their own.
 
@@ -271,7 +271,7 @@ Issues: 10: [#58](https://github.com/sihab-hasan/swastholink/issues/58), [#59](h
 
 | Number | Feature            | Domain           | API | Status      | Build first |
 | ------ | ------------------ | ---------------- | --- | ----------- | ----------- |
-| 44     | Clinical Safety    | `Governance`     | 0/6 | Not started | -           |
+| 44     | Clinical Safety    | `Governance`     | 6/6 | API only    | -           |
 | 45     | Clinical Notes     | `Clinical`       | 4/4 | Partly      | 7.1         |
 | 46     | Observations       | `Clinical`       | 4/4 | Partly      | 7.1         |
 | 47     | Conditions         | `Clinical`       | 4/4 | API only    | 2.2         |
@@ -368,12 +368,12 @@ Issues: 10: [#58](https://github.com/sihab-hasan/swastholink/issues/58), [#59](h
 
 ### Communication and workflow
 
-| Number | Feature       | Domain           | API  | Status      | Build first |
-| ------ | ------------- | ---------------- | ---- | ----------- | ----------- |
-| 113    | Communication | `SharedServices` | 0/3  | Not started | 8.1         |
-| 114    | Messaging     | `SharedServices` | 0/7  | Not started | 113         |
-| 115    | Workflow      | `SharedServices` | 0/5  | Not started | -           |
-| 116    | Support       | `SharedServices` | 0/10 | Not started | -           |
+| Number | Feature       | Domain           | API   | Status      | Build first |
+| ------ | ------------- | ---------------- | ----- | ----------- | ----------- |
+| 113    | Communication | `SharedServices` | 3/3   | API only    | 8.1         |
+| 114    | Messaging     | `SharedServices` | 7/7   | API only    | 113         |
+| 115    | Workflow      | `SharedServices` | 0/5   | Not started | -           |
+| 116    | Support       | `SharedServices` | 10/10 | API only    | -           |
 
 ### Intelligence: AI stays off until verified
 

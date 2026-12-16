@@ -14456,20 +14456,8 @@
       {
         "column": "workspace_id",
         "type": "uuid",
-        "nullable": "Yes",
+        "nullable": "No",
         "rule": "FK → `workspaces.id`"
-      },
-      {
-        "column": "incident_id",
-        "type": "uuid",
-        "nullable": "Yes",
-        "rule": "FK → `incidents.id`"
-      },
-      {
-        "column": "risk_id",
-        "type": "uuid",
-        "nullable": "Yes",
-        "rule": "FK → `risk_register.id`"
       },
       {
         "column": "record_id",
@@ -14494,6 +14482,12 @@
         "type": "text",
         "nullable": "Yes",
         "rule": "—"
+      },
+      {
+        "column": "written_by",
+        "type": "uuid",
+        "nullable": "No",
+        "rule": "FK → `users.id`"
       },
       {
         "column": "approved_by",
@@ -14521,9 +14515,9 @@
       }
     ],
     "common_columns": ["id", "created_at", "updated_at"],
-    "constraints": "Check: (approved_at is null) = (approved_by is null); Index: (approved_by), (incident_id), (record_id), (risk_id), (workspace_id)",
-    "notes": "",
-    "status": "DESIGNED_REQUIRES_MIGRATION_REVIEW"
+    "constraints": "Check: (approved_at is null) = (approved_by is null); Check: approved_by <> written_by; Index: (approved_by), (record_id), (workspace_id), (written_by)",
+    "notes": "`incident_id` and `risk_id` wait for the incident and risk tables of wave 6.",
+    "status": "IMPLEMENTED"
   },
   {
     "id": "SL-DB-216",
@@ -15646,18 +15640,12 @@
         "type": "boolean",
         "nullable": "No",
         "rule": "Default `false`"
-      },
-      {
-        "column": "version",
-        "type": "integer",
-        "nullable": "No",
-        "rule": "Goes up by one on every change; an old value is refused"
       }
     ],
     "common_columns": ["id", "created_at", "updated_at"],
-    "constraints": "Unique (user_id, category, channel)",
-    "notes": "Security messages cannot be turned off.",
-    "status": "DESIGNED_REQUIRES_MIGRATION_REVIEW"
+    "constraints": "Unique (user_id, category, channel); Check: enabled or category <> 'security'",
+    "notes": "Security messages cannot be turned off. Only choices are stored: without one, in-app is on and the other channels are off.",
+    "status": "IMPLEMENTED"
   },
   {
     "id": "SL-DB-231",
@@ -15716,13 +15704,13 @@
       {
         "column": "workspace_id",
         "type": "uuid",
-        "nullable": "Yes",
+        "nullable": "No",
         "rule": "FK → `workspaces.id`"
       },
       {
         "column": "patient_id",
         "type": "uuid",
-        "nullable": "Yes",
+        "nullable": "No",
         "rule": "FK → `patients.id`"
       },
       {
@@ -15734,7 +15722,7 @@
       {
         "column": "subject",
         "type": "varchar(200)",
-        "nullable": "Yes",
+        "nullable": "No",
         "rule": "—"
       },
       {
@@ -15746,7 +15734,7 @@
       {
         "column": "last_message_at",
         "type": "timestamptz",
-        "nullable": "Yes",
+        "nullable": "No",
         "rule": "—"
       },
       {
@@ -15759,7 +15747,7 @@
     "common_columns": ["id", "created_at", "updated_at"],
     "constraints": "Index: (appointment_id), (patient_id), (workspace_id)",
     "notes": "",
-    "status": "DESIGNED_REQUIRES_MIGRATION_REVIEW"
+    "status": "IMPLEMENTED"
   },
   {
     "id": "SL-DB-233",
@@ -15790,18 +15778,12 @@
         "type": "timestamptz",
         "nullable": "Yes",
         "rule": "—"
-      },
-      {
-        "column": "version",
-        "type": "integer",
-        "nullable": "No",
-        "rule": "Goes up by one on every change; an old value is refused"
       }
     ],
     "common_columns": ["id", "created_at", "updated_at"],
     "constraints": "Unique (thread_id, user_id); Index: (user_id)",
     "notes": "",
-    "status": "DESIGNED_REQUIRES_MIGRATION_REVIEW"
+    "status": "IMPLEMENTED"
   },
   {
     "id": "SL-DB-234",
@@ -15832,18 +15814,12 @@
         "type": "timestamptz",
         "nullable": "No",
         "rule": "—"
-      },
-      {
-        "column": "retracted_at",
-        "type": "timestamptz",
-        "nullable": "Yes",
-        "rule": "—"
       }
     ],
     "common_columns": ["id", "created_at", "updated_at"],
     "constraints": "Index: (sender_id), (thread_id, sent_at)",
-    "notes": "Not for emergencies. The page must say so.",
-    "status": "DESIGNED_REQUIRES_MIGRATION_REVIEW"
+    "notes": "A message never changes. Not for emergencies. The page must say so.",
+    "status": "IMPLEMENTED"
   },
   {
     "id": "SL-DB-235",
@@ -16128,22 +16104,10 @@
         "rule": "Allowed: `low`, `normal`, `high`, `urgent`"
       },
       {
-        "column": "assigned_to",
-        "type": "uuid",
-        "nullable": "Yes",
-        "rule": "FK → `users.id`"
-      },
-      {
         "column": "escalated_at",
         "type": "timestamptz",
         "nullable": "Yes",
         "rule": "—"
-      },
-      {
-        "column": "escalated_to",
-        "type": "uuid",
-        "nullable": "Yes",
-        "rule": "FK → `users.id`"
       },
       {
         "column": "resolved_at",
@@ -16165,9 +16129,9 @@
       }
     ],
     "common_columns": ["id", "created_at", "updated_at"],
-    "constraints": "Unique (ticket_number); Index: (assigned_to), (escalated_to), (requester_id), (status, priority, created_at), (workspace_id)",
-    "notes": "",
-    "status": "DESIGNED_REQUIRES_MIGRATION_REVIEW"
+    "constraints": "Unique (ticket_number); Index: (requester_id), (status, priority, created_at), (workspace_id)",
+    "notes": "Not assigned to one person yet: every support user sees all tickets.",
+    "status": "IMPLEMENTED"
   },
   {
     "id": "SL-DB-240",
@@ -16191,19 +16155,13 @@
         "column": "body",
         "type": "text",
         "nullable": "No",
-        "rule": "—"
+        "rule": "Encrypted before it is stored"
       },
       {
         "column": "internal",
         "type": "boolean",
         "nullable": "No",
         "rule": "Default `false`"
-      },
-      {
-        "column": "document_id",
-        "type": "uuid",
-        "nullable": "Yes",
-        "rule": "FK → `documents.id`"
       },
       {
         "column": "sent_at",
@@ -16213,9 +16171,9 @@
       }
     ],
     "common_columns": ["id", "created_at", "updated_at"],
-    "constraints": "Index: (author_id), (document_id), (ticket_id, sent_at)",
+    "constraints": "Index: (author_id), (ticket_id, sent_at)",
     "notes": "",
-    "status": "DESIGNED_REQUIRES_MIGRATION_REVIEW"
+    "status": "IMPLEMENTED"
   },
   {
     "id": "SL-DB-279",
@@ -16431,19 +16389,7 @@
         "column": "body",
         "type": "text",
         "nullable": "No",
-        "rule": "—"
-      },
-      {
-        "column": "source_digest",
-        "type": "char(64)",
-        "nullable": "Yes",
-        "rule": "—"
-      },
-      {
-        "column": "ticket_id",
-        "type": "uuid",
-        "nullable": "Yes",
-        "rule": "FK → `support_tickets.id`"
+        "rule": "Encrypted before it is stored"
       },
       {
         "column": "status",
@@ -16459,8 +16405,8 @@
       }
     ],
     "common_columns": ["id", "created_at", "updated_at"],
-    "constraints": "Index: (ticket_id)",
-    "notes": "From the public contact and partner pages. Deleted after the approved period.",
-    "status": "DESIGNED_REQUIRES_MIGRATION_REVIEW"
+    "constraints": "Index: (status, created_at)",
+    "notes": "From the public contact and partner pages. Nothing deletes old messages yet; the period must be approved.",
+    "status": "IMPLEMENTED"
   }
 ]

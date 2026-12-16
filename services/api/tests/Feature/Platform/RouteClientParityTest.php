@@ -112,6 +112,32 @@ final class RouteClientParityTest extends TestCase
             ['POST', '/api/v1/personal-health/maternal-health'],
             ['POST', '/api/v1/personal-health/maternal-health/{id}/complete'],
             ['POST', '/api/v1/personal-health/maternal-health/{id}/end'],
+            ['GET', '/api/v1/shared-services/communication'],
+            ['GET', '/api/v1/shared-services/communication/{id}'],
+            ['POST', '/api/v1/shared-services/communication'],
+            ['GET', '/api/v1/shared-services/messaging'],
+            ['GET', '/api/v1/shared-services/messaging/{id}'],
+            ['POST', '/api/v1/shared-services/messaging'],
+            ['GET', '/api/v1/shared-services/messaging/{id}/messages'],
+            ['POST', '/api/v1/shared-services/messaging/{id}/messages'],
+            ['POST', '/api/v1/shared-services/messaging/{id}/close'],
+            ['POST', '/api/v1/shared-services/messaging/{id}/leave'],
+            ['GET', '/api/v1/shared-services/support'],
+            ['GET', '/api/v1/shared-services/support/{id}'],
+            ['POST', '/api/v1/shared-services/support'],
+            ['POST', '/api/v1/shared-services/support/{id}/messages'],
+            ['POST', '/api/v1/shared-services/support/{id}/escalate'],
+            ['POST', '/api/v1/shared-services/support/{id}/resolve'],
+            ['POST', '/api/v1/shared-services/support/{id}/close'],
+            ['POST', '/api/v1/shared-services/support/contact-messages'],
+            ['GET', '/api/v1/shared-services/support/contact-messages'],
+            ['POST', '/api/v1/shared-services/support/contact-messages/{messageId}/handle'],
+            ['GET', '/api/v1/governance/clinical-safety'],
+            ['GET', '/api/v1/governance/clinical-safety/{id}'],
+            ['POST', '/api/v1/governance/clinical-safety'],
+            ['POST', '/api/v1/governance/clinical-safety/{id}/submit'],
+            ['POST', '/api/v1/governance/clinical-safety/{id}/approve'],
+            ['POST', '/api/v1/governance/clinical-safety/{id}/close'],
             ['GET', '/api/v1/diagnostics/diagnostic-quality'],
             ['GET', '/api/v1/diagnostics/diagnostic-quality/{id}'],
             ['POST', '/api/v1/diagnostics/diagnostic-quality'],
@@ -536,7 +562,7 @@ final class RouteClientParityTest extends TestCase
     #[DataProvider('clientCalls')]
     public function test_every_client_call_resolves_to_a_live_route(string $method, string $path): void
     {
-        $route = Route::getRoutes()->match(Request::create(str_replace(['{id}', '{patientId}', '{countId}'], self::SAMPLE_ID, $path), $method));
+        $route = Route::getRoutes()->match(Request::create(str_replace(['{id}', '{patientId}', '{countId}', '{messageId}'], self::SAMPLE_ID, $path), $method));
 
         $this->assertContains(
             $method,

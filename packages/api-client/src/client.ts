@@ -99,6 +99,10 @@ import { createPrivacySharingEndpoints } from "./endpoints/privacy/sharing"
 import { createAnalyticsDashboardsEndpoints } from "./endpoints/analytics/dashboards"
 import { createSharedDocumentsEndpoints } from "./endpoints/shared-services/documents"
 import { createSharedNotificationsEndpoints } from "./endpoints/shared-services/notifications"
+import { createSharedCommunicationEndpoints } from "./endpoints/shared-services/communication"
+import { createSharedMessagingEndpoints } from "./endpoints/shared-services/messaging"
+import { createSharedSupportEndpoints } from "./endpoints/shared-services/support"
+import { createGovernanceClinicalSafetyEndpoints } from "./endpoints/governance/clinical-safety"
 import { createPlatformAccessReviewsEndpoints } from "./endpoints/platform/access-reviews"
 import { createPlatformMasterDataEndpoints } from "./endpoints/platform/master-data"
 import { createPlatformConfigurationEndpoints } from "./endpoints/platform/configuration"
@@ -288,6 +292,12 @@ export function createClient(config: ApiClientConfig) {
     sharedServices: {
       documents: createSharedDocumentsEndpoints(transport),
       notifications: createSharedNotificationsEndpoints(transport),
+      communication: createSharedCommunicationEndpoints(transport),
+      messaging: createSharedMessagingEndpoints(transport),
+      support: createSharedSupportEndpoints(transport),
+    },
+    governance: {
+      clinicalSafety: createGovernanceClinicalSafetyEndpoints(transport),
     },
   }
 }

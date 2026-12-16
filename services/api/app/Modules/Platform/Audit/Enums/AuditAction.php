@@ -164,6 +164,21 @@ enum AuditAction: string
     case StockCountSubmit = 'stock_count.submit';
     case StockCountApprove = 'stock_count.approve';
     case StockCountCancel = 'stock_count.cancel';
+    case CommunicationPreferenceUpdate = 'communication_preference.update';
+    case MessageThreadCreate = 'message_thread.create';
+    case MessageThreadMessage = 'message_thread.message';
+    case MessageThreadClose = 'message_thread.close';
+    case MessageThreadLeave = 'message_thread.leave';
+    case SupportTicketCreate = 'support_ticket.create';
+    case SupportTicketMessage = 'support_ticket.message';
+    case SupportTicketEscalate = 'support_ticket.escalate';
+    case SupportTicketResolve = 'support_ticket.resolve';
+    case SupportTicketClose = 'support_ticket.close';
+    case ContactMessageHandle = 'contact_message.handle';
+    case ClinicalSafetyCaseCreate = 'clinical_safety_case.create';
+    case ClinicalSafetyCaseSubmit = 'clinical_safety_case.submit';
+    case ClinicalSafetyCaseApprove = 'clinical_safety_case.approve';
+    case ClinicalSafetyCaseClose = 'clinical_safety_case.close';
     case RetentionRuleActivate = 'retention_rule.activate';
     case RetentionRuleRetire = 'retention_rule.retire';
 
@@ -221,6 +236,11 @@ enum AuditAction: string
             self::ProductBatchCreate, self::ProductBatchQuarantine, self::ProductBatchRelease => 'product_batch',
             self::StockMovementCreate => 'stock_movement',
             self::StockCountCreate, self::StockCountSubmit, self::StockCountApprove, self::StockCountCancel => 'stock_count',
+            self::CommunicationPreferenceUpdate => 'communication_preference',
+            self::MessageThreadCreate, self::MessageThreadMessage, self::MessageThreadClose, self::MessageThreadLeave => 'message_thread',
+            self::SupportTicketCreate, self::SupportTicketMessage, self::SupportTicketEscalate, self::SupportTicketResolve, self::SupportTicketClose => 'support_ticket',
+            self::ContactMessageHandle => 'contact_message',
+            self::ClinicalSafetyCaseCreate, self::ClinicalSafetyCaseSubmit, self::ClinicalSafetyCaseApprove, self::ClinicalSafetyCaseClose => 'clinical_safety_case',
             self::RetentionRuleActivate, self::RetentionRuleRetire => 'retention_rule',
             default => 'user',
         };
