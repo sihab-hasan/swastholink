@@ -1,12 +1,13 @@
 {
   "domain": "Privacy",
   "module": "DataSubjectRequests",
-  "publicApiStatus": "planned",
+  "publicApiStatus": "served",
   "existingPhpFiles": [
     "Actions/CreateDataSubjectRequest.php",
     "Controllers/DataSubjectRequestController.php",
+    "Enums/DataRequestStatus.php",
+    "Enums/DataRequestType.php",
     "Models/DataSubjectRequest.php",
-    "Policies/DataSubjectRequestPolicy.php",
     "Queries/DataSubjectRequestQuery.php",
     "Requests/StoreDataSubjectRequestRequest.php",
     "Resources/DataSubjectRequestResource.php"

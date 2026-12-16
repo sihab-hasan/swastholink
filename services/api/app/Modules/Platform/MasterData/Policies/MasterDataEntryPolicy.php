@@ -2,5 +2,18 @@
 
 declare(strict_types=1);
 
-// PLANNED: Platform/MasterData/Policies/MasterDataEntryPolicy. No executable implementation; contract, access rules and schema require review.
-// API: SL-API-043, SL-API-044
+namespace App\Modules\Platform\MasterData\Policies;
+
+use App\Modules\Platform\Authorization\Services\CapabilityResolver;
+use App\Modules\Platform\Identity\Models\User;
+
+/** Platform administrators who maintain the shared lists. */
+final class MasterDataEntryPolicy
+{
+    public function __construct(private CapabilityResolver $capabilities) {}
+
+    public function view(User $actor): bool
+    {
+        return $this->capabilities->hasPlatformCapability($actor, 'catalog.manage');
+    }
+}

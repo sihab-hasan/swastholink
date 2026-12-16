@@ -1,11 +1,11 @@
 {
   "domain": "Privacy",
   "module": "DataRetention",
-  "publicApiStatus": "planned",
+  "publicApiStatus": "served",
   "existingPhpFiles": [
     "Actions/ReviewRetentionRule.php",
     "Controllers/RetentionRuleController.php",
-    "Models/LegalHold.php",
+    "Enums/RetentionStatus.php",
     "Models/RetentionRule.php",
     "Policies/RetentionRulePolicy.php",
     "Queries/RetentionRuleQuery.php",

@@ -61,6 +61,20 @@ import { createPrivacySharingEndpoints } from "./endpoints/privacy/sharing"
 import { createAnalyticsDashboardsEndpoints } from "./endpoints/analytics/dashboards"
 import { createSharedDocumentsEndpoints } from "./endpoints/shared-services/documents"
 import { createSharedNotificationsEndpoints } from "./endpoints/shared-services/notifications"
+import { createPlatformAccessReviewsEndpoints } from "./endpoints/platform/access-reviews"
+import { createPlatformMasterDataEndpoints } from "./endpoints/platform/master-data"
+import { createPlatformConfigurationEndpoints } from "./endpoints/platform/configuration"
+import { createPlatformLocationsEndpoints } from "./endpoints/platform/locations"
+import { createNetworkProfessionsEndpoints } from "./endpoints/healthcare-network/professions"
+import { createNetworkOrganizationTypesEndpoints } from "./endpoints/healthcare-network/organization-types"
+import { createNetworkProfessionalScopesEndpoints } from "./endpoints/healthcare-network/professional-scopes"
+import { createNetworkProfessionalPracticeEndpoints } from "./endpoints/healthcare-network/professional-practice"
+import { createNetworkProvidersEndpoints } from "./endpoints/healthcare-network/providers"
+import { createNetworkDirectoryEndpoints } from "./endpoints/healthcare-network/directory"
+import { createPrivacyAccessGrantsEndpoints } from "./endpoints/privacy/access-grants"
+import { createPrivacyPreferencesEndpoints } from "./endpoints/privacy/preferences"
+import { createPrivacyDataRequestsEndpoints } from "./endpoints/privacy/data-requests"
+import { createPrivacyRetentionEndpoints } from "./endpoints/privacy/retention"
 
 export { ApiError, parseApplicationOrigin }
 
@@ -117,6 +131,10 @@ export function createClient(config: ApiClientConfig) {
       workspaces: createPlatformWorkspacesEndpoints(transport, csrf),
       verification: createPlatformVerificationEndpoints(transport, csrf),
       audit: createPlatformAuditEndpoints(transport),
+      accessReviews: createPlatformAccessReviewsEndpoints(transport),
+      masterData: createPlatformMasterDataEndpoints(transport),
+      configuration: createPlatformConfigurationEndpoints(transport),
+      locations: createPlatformLocationsEndpoints(transport),
     },
     healthcareNetwork: {
       patients: createNetworkPatientsEndpoints(transport),
@@ -126,6 +144,13 @@ export function createClient(config: ApiClientConfig) {
       credentials: createNetworkCredentialsEndpoints(transport),
       specialties: createNetworkSpecialtiesEndpoints(transport),
       connections: createNetworkConnectionsEndpoints(transport),
+      professions: createNetworkProfessionsEndpoints(transport),
+      organizationTypes: createNetworkOrganizationTypesEndpoints(transport),
+      professionalScopes: createNetworkProfessionalScopesEndpoints(transport),
+      professionalPractice:
+        createNetworkProfessionalPracticeEndpoints(transport),
+      providers: createNetworkProvidersEndpoints(transport),
+      directory: createNetworkDirectoryEndpoints(transport),
     },
     personalHealth: {
       profile: createPersonalHealthProfileEndpoints(transport),
@@ -174,6 +199,10 @@ export function createClient(config: ApiClientConfig) {
     privacy: {
       consent: createPrivacyConsentEndpoints(transport),
       sharing: createPrivacySharingEndpoints(transport),
+      accessGrants: createPrivacyAccessGrantsEndpoints(transport),
+      preferences: createPrivacyPreferencesEndpoints(transport),
+      dataRequests: createPrivacyDataRequestsEndpoints(transport),
+      retention: createPrivacyRetentionEndpoints(transport),
     },
     analytics: {
       dashboards: createAnalyticsDashboardsEndpoints(transport),

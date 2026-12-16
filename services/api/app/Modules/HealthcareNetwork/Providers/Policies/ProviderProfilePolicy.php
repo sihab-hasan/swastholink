@@ -2,5 +2,23 @@
 
 declare(strict_types=1);
 
-// PLANNED: HealthcareNetwork/Providers/Policies/ProviderProfilePolicy. No executable implementation; contract, access rules and schema require review.
-// API: SL-API-089, SL-API-090, SL-API-091, SL-API-092
+namespace App\Modules\HealthcareNetwork\Providers\Policies;
+
+use App\Modules\Platform\Authorization\Services\CapabilityResolver;
+use App\Modules\Platform\Identity\Models\User;
+
+/** The workspace writes its profile; platform administrators can take it off the directory. */
+final class ProviderProfilePolicy
+{
+    public function __construct(private CapabilityResolver $capabilities) {}
+
+    public function manage(User $actor, string $workspaceId): bool
+    {
+        return $this->capabilities->hasWorkspaceCapability($actor, $workspaceId, 'workspace.manage');
+    }
+
+    public function suspend(User $actor): bool
+    {
+        return $this->capabilities->hasPlatformCapability($actor, 'organization.lifecycle');
+    }
+}

@@ -1,11 +1,12 @@
 {
   "domain": "HealthcareNetwork",
   "module": "Providers",
-  "publicApiStatus": "planned",
+  "publicApiStatus": "served",
   "existingPhpFiles": [
     "Actions/CreateProviderProfile.php",
     "Actions/UpdateProviderProfile.php",
     "Controllers/ProviderProfileController.php",
+    "Enums/PublicationStatus.php",
     "Models/ProviderProfile.php",
     "Policies/ProviderProfilePolicy.php",
     "Queries/ProviderProfileQuery.php",

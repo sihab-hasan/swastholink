@@ -2,5 +2,18 @@
 
 declare(strict_types=1);
 
-// PLANNED: HealthcareNetwork/OrganizationTypes/Policies/OrganizationTypePolicy. No executable implementation; contract, access rules and schema require review.
-// API: SL-API-101, SL-API-102, SL-API-103, SL-API-104
+namespace App\Modules\HealthcareNetwork\OrganizationTypes\Policies;
+
+use App\Modules\Platform\Authorization\Services\CapabilityResolver;
+use App\Modules\Platform\Identity\Models\User;
+
+/** Everyone reads active types; platform administrators maintain the list. */
+final class OrganizationTypePolicy
+{
+    public function __construct(private CapabilityResolver $capabilities) {}
+
+    public function manage(User $actor): bool
+    {
+        return $this->capabilities->hasPlatformCapability($actor, 'catalog.manage');
+    }
+}

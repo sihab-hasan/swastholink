@@ -2,5 +2,31 @@
 
 declare(strict_types=1);
 
-// PLANNED: Privacy/PrivacyPreferences/Resources/PrivacyPreferenceResource. No executable implementation; contract, access rules and schema require review.
-// API: SL-API-616, SL-API-617, SL-API-618, SL-API-619
+namespace App\Modules\Privacy\PrivacyPreferences\Resources;
+
+use App\Modules\Privacy\PrivacyPreferences\Models\PrivacyPreference;
+use Illuminate\Http\Request;
+use Illuminate\Http\Resources\Json\JsonResource;
+
+/**
+ * @mixin PrivacyPreference
+ */
+final class PrivacyPreferenceResource extends JsonResource
+{
+    /**
+     * @return array<string, mixed>
+     */
+    public function toArray(Request $request): array
+    {
+        /** @var PrivacyPreference $preference */
+        $preference = $this->resource;
+
+        return [
+            'id' => $preference->id,
+            'preferenceKey' => $preference->preference_key->value,
+            'enabled' => $preference->enabled,
+            'updatedAt' => $preference->updated_at?->toIso8601ZuluString(),
+            'version' => $preference->version,
+        ];
+    }
+}

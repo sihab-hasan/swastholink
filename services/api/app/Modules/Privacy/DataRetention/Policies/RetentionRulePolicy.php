@@ -2,5 +2,17 @@
 
 declare(strict_types=1);
 
-// PLANNED: Privacy/DataRetention/Policies/RetentionRulePolicy. No executable implementation; contract, access rules and schema require review.
-// API: SL-API-623, SL-API-624, SL-API-625
+namespace App\Modules\Privacy\DataRetention\Policies;
+
+use App\Modules\Platform\Authorization\Services\CapabilityResolver;
+use App\Modules\Platform\Identity\Models\User;
+
+final class RetentionRulePolicy
+{
+    public function __construct(private CapabilityResolver $capabilities) {}
+
+    public function manage(User $actor): bool
+    {
+        return $this->capabilities->hasPlatformCapability($actor, 'retention.manage');
+    }
+}

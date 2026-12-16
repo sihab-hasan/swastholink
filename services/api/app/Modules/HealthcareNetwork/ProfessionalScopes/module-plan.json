@@ -1,11 +1,13 @@
 {
   "domain": "HealthcareNetwork",
   "module": "ProfessionalScopes",
-  "publicApiStatus": "planned",
+  "publicApiStatus": "served",
   "existingPhpFiles": [
     "Actions/CreateProfessionalScope.php",
     "Actions/UpdateProfessionalScope.php",
     "Controllers/ProfessionalScopeController.php",
+    "Enums/ProfessionalScopeStatus.php",
+    "Enums/ScopeCode.php",
     "Models/ProfessionalScope.php",
     "Policies/ProfessionalScopePolicy.php",
     "Queries/ProfessionalScopeQuery.php",

@@ -1,7 +1,7 @@
 {
   "domain": "Platform",
   "module": "MasterData",
-  "publicApiStatus": "planned",
+  "publicApiStatus": "served",
   "existingPhpFiles": [
     "Controllers/MasterDataEntryController.php",
     "Models/AdministrativeArea.php",

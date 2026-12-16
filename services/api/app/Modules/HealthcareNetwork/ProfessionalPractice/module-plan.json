@@ -1,16 +1,20 @@
 {
   "domain": "HealthcareNetwork",
   "module": "ProfessionalPractice",
-  "publicApiStatus": "planned",
+  "publicApiStatus": "served",
   "existingPhpFiles": [
     "Actions/CreateProfessionalPractice.php",
     "Actions/UpdateProfessionalPractice.php",
     "Controllers/ProfessionalPracticeController.php",
+    "Enums/AffiliationStatus.php",
+    "Enums/AffiliationType.php",
+    "Models/ProfessionalAffiliation.php",
     "Policies/ProfessionalPracticePolicy.php",
     "Queries/ProfessionalPracticeQuery.php",
     "Requests/StoreProfessionalPracticeRequest.php",
     "Requests/UpdateProfessionalPracticeRequest.php",
-    "Resources/ProfessionalPracticeResource.php"
+    "Resources/ProfessionalPracticeResource.php",
+    "Services/PracticePlaceService.php"
   ],
   "requiredBeforeActivation": [
     "review implementation and migrations",

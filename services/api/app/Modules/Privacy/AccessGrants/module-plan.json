@@ -1,14 +1,12 @@
 {
   "domain": "Privacy",
   "module": "AccessGrants",
-  "publicApiStatus": "planned",
+  "publicApiStatus": "served",
   "existingPhpFiles": [
     "Actions/CreateAccessGrant.php",
     "Actions/RevokeAccessGrant.php",
     "Controllers/AccessGrantController.php",
-    "Policies/AccessGrantPolicy.php",
     "Queries/AccessGrantQuery.php",
-    "Requests/RevokeAccessGrantRequest.php",
     "Requests/StoreAccessGrantRequest.php",
     "Resources/AccessGrantResource.php"
   ],

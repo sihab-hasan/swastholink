@@ -1,7 +1,7 @@
 {
   "domain": "HealthcareNetwork",
   "module": "Professions",
-  "publicApiStatus": "planned",
+  "publicApiStatus": "served",
   "existingPhpFiles": [
     "Actions/CreateProfession.php",
     "Actions/UpdateProfession.php",

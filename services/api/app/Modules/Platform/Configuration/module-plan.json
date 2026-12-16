@@ -1,13 +1,12 @@
 {
   "domain": "Platform",
   "module": "Configuration",
-  "publicApiStatus": "planned",
+  "publicApiStatus": "served",
   "existingPhpFiles": [
     "Actions/CreateWorkspaceSetting.php",
     "Actions/UpdateWorkspaceSetting.php",
     "Controllers/WorkspaceSettingController.php",
-    "Models/FeatureFlag.php",
-    "Models/MaintenanceWindow.php",
+    "Enums/WorkspaceSettingKey.php",
     "Models/WorkspaceSetting.php",
     "Policies/WorkspaceSettingPolicy.php",
     "Queries/WorkspaceSettingQuery.php",

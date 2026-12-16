@@ -2,5 +2,15 @@
 
 declare(strict_types=1);
 
-// PLANNED: Privacy/AccessGrants/Requests/StoreAccessGrantRequest. No executable implementation; contract, access rules and schema require review.
-// API: SL-API-609
+namespace App\Modules\Privacy\AccessGrants\Requests;
+
+use App\Modules\Privacy\ConsentManagement\Requests\GrantConsentRequest;
+
+/** The same fields as giving consent. Only the patient can use it; a provider asks through ConsentManagement. */
+final class StoreAccessGrantRequest extends GrantConsentRequest
+{
+    public function authorize(): bool
+    {
+        return parent::authorize() && $this->fromPatient();
+    }
+}

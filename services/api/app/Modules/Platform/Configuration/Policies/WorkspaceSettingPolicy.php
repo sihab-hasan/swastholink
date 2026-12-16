@@ -2,5 +2,17 @@
 
 declare(strict_types=1);
 
-// PLANNED: Platform/Configuration/Policies/WorkspaceSettingPolicy. No executable implementation; contract, access rules and schema require review.
-// API: SL-API-039, SL-API-040, SL-API-041, SL-API-042
+namespace App\Modules\Platform\Configuration\Policies;
+
+use App\Modules\Platform\Authorization\Services\CapabilityResolver;
+use App\Modules\Platform\Identity\Models\User;
+
+final class WorkspaceSettingPolicy
+{
+    public function __construct(private CapabilityResolver $capabilities) {}
+
+    public function manage(User $actor, string $workspaceId): bool
+    {
+        return $this->capabilities->hasWorkspaceCapability($actor, $workspaceId, 'workspace.manage');
+    }
+}

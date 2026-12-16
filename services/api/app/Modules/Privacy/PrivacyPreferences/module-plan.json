@@ -1,13 +1,13 @@
 {
   "domain": "Privacy",
   "module": "PrivacyPreferences",
-  "publicApiStatus": "planned",
+  "publicApiStatus": "served",
   "existingPhpFiles": [
     "Actions/CreatePrivacyPreference.php",
     "Actions/UpdatePrivacyPreference.php",
     "Controllers/PrivacyPreferenceController.php",
+    "Enums/PreferenceKey.php",
     "Models/PrivacyPreference.php",
-    "Policies/PrivacyPreferencePolicy.php",
     "Queries/PrivacyPreferenceQuery.php",
     "Requests/StorePrivacyPreferenceRequest.php",
     "Requests/UpdatePrivacyPreferenceRequest.php",

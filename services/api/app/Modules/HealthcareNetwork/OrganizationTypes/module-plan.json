@@ -1,7 +1,7 @@
 {
   "domain": "HealthcareNetwork",
   "module": "OrganizationTypes",
-  "publicApiStatus": "planned",
+  "publicApiStatus": "served",
   "existingPhpFiles": [
     "Actions/CreateOrganizationType.php",
     "Actions/UpdateOrganizationType.php",

@@ -1,11 +1,12 @@
 {
   "domain": "Platform",
   "module": "AccessManagement",
-  "publicApiStatus": "planned",
+  "publicApiStatus": "served",
   "existingPhpFiles": [
     "Actions/CreateAccessReview.php",
     "Actions/UpdateAccessReview.php",
     "Controllers/AccessReviewController.php",
+    "Enums/AccessReviewDecision.php",
     "Models/AccessReview.php",
     "Policies/AccessReviewPolicy.php",
     "Queries/AccessReviewQuery.php",
