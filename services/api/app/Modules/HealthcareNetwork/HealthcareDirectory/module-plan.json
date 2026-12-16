@@ -4,6 +4,7 @@
   "publicApiStatus": "served",
   "existingPhpFiles": [
     "Controllers/HealthcareDirectoryController.php",
+    "Policies/HealthcareDirectoryPolicy.php",
     "Queries/HealthcareDirectoryQuery.php",
     "Resources/HealthcareDirectoryResource.php"
   ],

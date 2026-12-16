@@ -6,6 +6,7 @@
     "Actions/ReviewRetentionRule.php",
     "Controllers/RetentionRuleController.php",
     "Enums/RetentionStatus.php",
+    "Models/LegalHold.php",
     "Models/RetentionRule.php",
     "Policies/RetentionRulePolicy.php",
     "Queries/RetentionRuleQuery.php",

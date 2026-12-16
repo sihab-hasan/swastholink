@@ -51,12 +51,11 @@ final class UpdateProfessionalPractice
         }
         $affiliation->changeAtVersion($request->integer('version'), $changes);
 
-        $action = match ($status) {
-            AffiliationStatus::Active => 'professional_affiliation.activate',
-            AffiliationStatus::Ended => 'professional_affiliation.end',
-            default => 'professional_affiliation.update',
+        match ($status) {
+            AffiliationStatus::Active => $this->audit->record($request, 'professional_affiliation.activate', 'professional_affiliation', $affiliation->id, workspaceId: $affiliation->workspace_id),
+            AffiliationStatus::Ended => $this->audit->record($request, 'professional_affiliation.end', 'professional_affiliation', $affiliation->id, workspaceId: $affiliation->workspace_id),
+            default => $this->audit->record($request, 'professional_affiliation.update', 'professional_affiliation', $affiliation->id, workspaceId: $affiliation->workspace_id),
         };
-        $this->audit->record($request, $action, 'professional_affiliation', $affiliation->id, workspaceId: $affiliation->workspace_id);
     }
 
     /**

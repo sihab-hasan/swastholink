@@ -1,7 +1,7 @@
 {
   "domain": "Clinical",
   "module": "Conditions",
-  "publicApiStatus": "planned",
+  "publicApiStatus": "served",
   "existingPhpFiles": [
     "Actions/AmendCondition.php",
     "Actions/CreateCondition.php",

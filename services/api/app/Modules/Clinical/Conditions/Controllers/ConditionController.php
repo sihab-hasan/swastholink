@@ -2,5 +2,34 @@
 
 declare(strict_types=1);
 
-// PLANNED: Clinical/Conditions/Controllers/ConditionController. No executable implementation; contract, access rules and schema require review.
-// API: SL-API-143, SL-API-144, SL-API-145, SL-API-146
+namespace App\Modules\Clinical\Conditions\Controllers;
+
+use App\Modules\Clinical\Conditions\Models\Condition;
+use App\Modules\Clinical\Conditions\Requests\StoreConditionRequest;
+use App\Modules\Clinical\Conditions\Resources\ConditionResource;
+use App\Modules\Clinical\PatientRecords\Controllers\ClinicalEntryController;
+use App\Modules\Clinical\PatientRecords\Models\ClinicalEntry;
+use Illuminate\Http\JsonResponse;
+
+final class ConditionController extends ClinicalEntryController
+{
+    public function store(StoreConditionRequest $request): JsonResponse
+    {
+        return $this->create($request);
+    }
+
+    public function amend(StoreConditionRequest $request, string $id): JsonResponse
+    {
+        return $this->correct($request, $id);
+    }
+
+    protected function entry(): ClinicalEntry
+    {
+        return new Condition;
+    }
+
+    protected function resource(): string
+    {
+        return ConditionResource::class;
+    }
+}

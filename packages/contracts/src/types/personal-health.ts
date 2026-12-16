@@ -1,9 +1,14 @@
 import type {
   AllergyContent,
+  CarePlanState,
   ClinicalNoteContent,
+  ConditionContent,
   DiagnosisContent,
   EncounterState,
+  ImmunizationContent,
   ObservationState,
+  ProcedureContent,
+  ReferralState,
 } from "./clinical"
 import type { DiagnosticResultContent } from "./diagnostics"
 import type {
@@ -39,6 +44,11 @@ export type HealthRecord =
   | ClinicalNoteRecord
   | DiagnosticReportRecord
   | RecordOf<"prescription", never>
+  | RecordOf<"condition", ConditionContent>
+  | RecordOf<"procedure", ProcedureContent>
+  | RecordOf<"immunization", ImmunizationContent>
+  | RecordOf<"care_plan", CarePlanState>
+  | RecordOf<"referral", ReferralState>
 
 export interface HealthSummarySection<TRecord> {
   /**

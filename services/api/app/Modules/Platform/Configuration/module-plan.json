@@ -7,6 +7,8 @@
     "Actions/UpdateWorkspaceSetting.php",
     "Controllers/WorkspaceSettingController.php",
     "Enums/WorkspaceSettingKey.php",
+    "Models/FeatureFlag.php",
+    "Models/MaintenanceWindow.php",
     "Models/WorkspaceSetting.php",
     "Policies/WorkspaceSettingPolicy.php",
     "Queries/WorkspaceSettingQuery.php",

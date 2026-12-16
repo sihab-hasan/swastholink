@@ -1,13 +1,16 @@
 {
   "domain": "Clinical",
   "module": "CarePlans",
-  "publicApiStatus": "planned",
+  "publicApiStatus": "served",
   "existingPhpFiles": [
+    "Actions/ChangeCarePlanStatus.php",
     "Actions/CreateCarePlan.php",
     "Controllers/CarePlanController.php",
+    "Enums/CarePlanStatus.php",
     "Models/CarePlan.php",
     "Policies/CarePlanPolicy.php",
     "Queries/CarePlanQuery.php",
+    "Requests/ChangeCarePlanStatusRequest.php",
     "Requests/StoreCarePlanRequest.php",
     "Resources/CarePlanResource.php"
   ],

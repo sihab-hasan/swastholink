@@ -8,6 +8,7 @@
     "Enums/DataRequestStatus.php",
     "Enums/DataRequestType.php",
     "Models/DataSubjectRequest.php",
+    "Policies/DataSubjectRequestPolicy.php",
     "Queries/DataSubjectRequestQuery.php",
     "Requests/StoreDataSubjectRequestRequest.php",
     "Resources/DataSubjectRequestResource.php"

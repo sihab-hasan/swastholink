@@ -1,11 +1,12 @@
 {
   "domain": "Clinical",
   "module": "Procedures",
-  "publicApiStatus": "planned",
+  "publicApiStatus": "served",
   "existingPhpFiles": [
     "Actions/AmendProcedure.php",
     "Actions/CreateProcedure.php",
     "Controllers/ProcedureController.php",
+    "Enums/ProcedureStatus.php",
     "Models/Procedure.php",
     "Policies/ProcedurePolicy.php",
     "Queries/ProcedureQuery.php",

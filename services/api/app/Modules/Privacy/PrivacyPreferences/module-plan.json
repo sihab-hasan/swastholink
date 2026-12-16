@@ -8,6 +8,7 @@
     "Controllers/PrivacyPreferenceController.php",
     "Enums/PreferenceKey.php",
     "Models/PrivacyPreference.php",
+    "Policies/PrivacyPreferencePolicy.php",
     "Queries/PrivacyPreferenceQuery.php",
     "Requests/StorePrivacyPreferenceRequest.php",
     "Requests/UpdatePrivacyPreferenceRequest.php",

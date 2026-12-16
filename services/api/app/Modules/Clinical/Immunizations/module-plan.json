@@ -1,11 +1,12 @@
 {
   "domain": "Clinical",
   "module": "Immunizations",
-  "publicApiStatus": "planned",
+  "publicApiStatus": "served",
   "existingPhpFiles": [
     "Actions/AmendImmunization.php",
     "Actions/CreateImmunization.php",
     "Controllers/ImmunizationController.php",
+    "Enums/ImmunizationStatus.php",
     "Models/Immunization.php",
     "Policies/ImmunizationPolicy.php",
     "Queries/ImmunizationQuery.php",

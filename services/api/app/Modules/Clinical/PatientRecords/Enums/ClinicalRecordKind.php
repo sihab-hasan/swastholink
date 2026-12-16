@@ -14,4 +14,9 @@ enum ClinicalRecordKind: string
     case Observation = 'observation';
     case DiagnosticReport = 'diagnostic_report';
     case Prescription = 'prescription';
+    case Condition = 'condition';
+    case Procedure = 'procedure';
+    case Immunization = 'immunization';
+    case CarePlan = 'care_plan';
+    case Referral = 'referral';
 }

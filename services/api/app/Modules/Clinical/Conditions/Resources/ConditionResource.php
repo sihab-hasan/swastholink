@@ -2,5 +2,28 @@
 
 declare(strict_types=1);
 
-// PLANNED: Clinical/Conditions/Resources/ConditionResource. No executable implementation; contract, access rules and schema require review.
-// API: SL-API-143, SL-API-144, SL-API-145, SL-API-146
+namespace App\Modules\Clinical\Conditions\Resources;
+
+use App\Modules\Clinical\Conditions\Models\Condition;
+use App\Modules\Clinical\PatientRecords\Resources\ClinicalEntryResource;
+
+/**
+ * @mixin Condition
+ */
+final class ConditionResource extends ClinicalEntryResource
+{
+    public function content(): array
+    {
+        /** @var Condition $condition */
+        $condition = $this->resource;
+
+        return [
+            'codeSystem' => $condition->code_system,
+            'code' => $condition->code,
+            'display' => $condition->display,
+            'onsetOn' => $condition->onset_on?->toDateString(),
+            'resolvedOn' => $condition->resolved_on?->toDateString(),
+            'clinicalStatus' => $condition->clinical_status->value,
+        ];
+    }
+}

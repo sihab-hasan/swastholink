@@ -1,13 +1,17 @@
 {
   "domain": "Clinical",
   "module": "Referrals",
-  "publicApiStatus": "planned",
+  "publicApiStatus": "served",
   "existingPhpFiles": [
+    "Actions/AnswerReferral.php",
+    "Actions/CloseReferral.php",
     "Actions/CreateReferral.php",
     "Controllers/ReferralController.php",
+    "Enums/ReferralStatus.php",
     "Models/Referral.php",
     "Policies/ReferralPolicy.php",
     "Queries/ReferralQuery.php",
+    "Requests/ChangeReferralStatusRequest.php",
     "Requests/StoreReferralRequest.php",
     "Resources/ReferralResource.php"
   ],

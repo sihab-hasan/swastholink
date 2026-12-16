@@ -100,6 +100,14 @@ enum AuditAction: string
     case ClinicalRecordCreate = 'clinical.record.create';
     case ClinicalRecordAmend = 'clinical.record.amend';
     case ClinicalEncounterComplete = 'clinical.encounter.complete';
+    case ClinicalCarePlanActivate = 'clinical.care_plan.activate';
+    case ClinicalCarePlanHold = 'clinical.care_plan.hold';
+    case ClinicalCarePlanComplete = 'clinical.care_plan.complete';
+    case ClinicalCarePlanCancel = 'clinical.care_plan.cancel';
+    case ClinicalReferralAccept = 'clinical.referral.accept';
+    case ClinicalReferralDecline = 'clinical.referral.decline';
+    case ClinicalReferralComplete = 'clinical.referral.complete';
+    case ClinicalReferralCancel = 'clinical.referral.cancel';
     case HealthPassportGenerate = 'health.passport.generate';
     case RecordShareCreate = 'record.share.create';
     case RecordShareRevoke = 'record.share.revoke';
@@ -122,7 +130,6 @@ enum AuditAction: string
     case OrganizationTypeCreate = 'organization_type.create';
     case OrganizationTypeUpdate = 'organization_type.update';
     case ProfessionalScopeRequest = 'professional_scope.request';
-    case ProfessionalScopeUpdate = 'professional_scope.update';
     case ProfessionalScopeApprove = 'professional_scope.approve';
     case ProfessionalScopeRevoke = 'professional_scope.revoke';
     case AffiliationRequest = 'professional_affiliation.request';
@@ -165,7 +172,9 @@ enum AuditAction: string
             self::AuthSessionRevoke => 'session',
             self::AuthDeviceRemove => 'device',
             self::CareRead, self::CareWrite => 'care_operation',
-            self::ClinicalRecordAccess, self::ClinicalRecordCreate, self::ClinicalRecordAmend, self::ClinicalEncounterComplete => 'clinical_record',
+            self::ClinicalRecordAccess, self::ClinicalRecordCreate, self::ClinicalRecordAmend, self::ClinicalEncounterComplete,
+            self::ClinicalCarePlanActivate, self::ClinicalCarePlanHold, self::ClinicalCarePlanComplete, self::ClinicalCarePlanCancel,
+            self::ClinicalReferralAccept, self::ClinicalReferralDecline, self::ClinicalReferralComplete, self::ClinicalReferralCancel => 'clinical_record',
             self::DepartmentCreate, self::DepartmentUpdate => 'department',
             self::EmergencyAccessGrant, self::EmergencyAccessEnd => 'emergency_access',
             self::FinanceTransactionRecord => 'financial_transaction',
@@ -175,7 +184,7 @@ enum AuditAction: string
             self::WorkspaceSettingCreate, self::WorkspaceSettingUpdate => 'workspace_setting',
             self::ProfessionCreate, self::ProfessionUpdate => 'profession',
             self::OrganizationTypeCreate, self::OrganizationTypeUpdate => 'organization_type',
-            self::ProfessionalScopeRequest, self::ProfessionalScopeUpdate, self::ProfessionalScopeApprove, self::ProfessionalScopeRevoke => 'professional_scope',
+            self::ProfessionalScopeRequest, self::ProfessionalScopeApprove, self::ProfessionalScopeRevoke => 'professional_scope',
             self::AffiliationRequest, self::AffiliationUpdate, self::AffiliationActivate, self::AffiliationEnd => 'professional_affiliation',
             self::ProviderProfileCreate, self::ProviderProfileUpdate => 'provider_profile',
             self::PrivacyPreferenceCreate, self::PrivacyPreferenceUpdate => 'privacy_preference',

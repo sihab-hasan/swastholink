@@ -9,6 +9,7 @@
     "Actions/SuspendOrganizationMembership.php",
     "Controllers/InvitationController.php",
     "Controllers/MembershipController.php",
+    "Enums/InvitationStatus.php",
     "Enums/MembershipStatus.php",
     "Events/OrganizationMemberAdded.php",
     "Events/OrganizationMemberRemoved.php",
