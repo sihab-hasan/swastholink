@@ -60,6 +60,7 @@ import { createPrivacyConsentEndpoints } from "./endpoints/privacy/consent"
 import { createPrivacySharingEndpoints } from "./endpoints/privacy/sharing"
 import { createAnalyticsDashboardsEndpoints } from "./endpoints/analytics/dashboards"
 import { createSharedDocumentsEndpoints } from "./endpoints/shared-services/documents"
+import { createSharedNotificationsEndpoints } from "./endpoints/shared-services/notifications"
 
 export { ApiError, parseApplicationOrigin }
 
@@ -179,6 +180,7 @@ export function createClient(config: ApiClientConfig) {
     },
     sharedServices: {
       documents: createSharedDocumentsEndpoints(transport),
+      notifications: createSharedNotificationsEndpoints(transport),
     },
   }
 }

@@ -1,5 +1,13 @@
 # Product implementation and release status
 
+## Notifications API, 16 December 2026
+
+`GET /api/v1/shared-services/notifications`, `GET .../{id}` and `POST .../{id}/read` are served, with typed client calls. Consent requests and their answers, and appointment changes by a provider, create a notification in the same transaction. `NotificationTest` covers own list, filters and reading; another user (404); a signed-out visitor (401); each event; text without names or health details; and a failed notification undoing its change. The shared services routes were mounted without the browser session; they now use the web group, and a test checks this for every signed-in route.
+
+The full SQLite suite passed 842 tests and skipped 43. The notification, consent, provider care and booking tests also passed on a disposable PostgreSQL 16 database (56 passed, 1 skipped), where `2026_12_16_000002_create_notifications_table.php` was rolled back and applied again. No shared or hosted database was changed.
+
+Not built or not checked: the four notification pages, settings, email and SMS, a browser check, the restricted database role and review. Apply the migration and the runtime grants before the new API code: without the table, consent and appointment changes fail.
+
 ## Account and admin browser check, 16 December 2026
 
 A scripted Chromium run on the local stack (PostgreSQL, Mailpit, synthetic accounts) passed 26 of 26 checks:

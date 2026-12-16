@@ -8,8 +8,8 @@
 | State                                   |  Tables |
 | --------------------------------------- | ------: |
 | In the code today, no structural change |      27 |
-| In the code today, changes designed     |      27 |
-| Designed, no migration yet              |     222 |
+| In the code today, changes designed     |      28 |
+| Designed, no migration yet              |     221 |
 | **Total**                               | **276** |
 
 ## Source baseline
@@ -5900,11 +5900,11 @@ State: designed, no migration yet. Security messages cannot be turned off.
 
 #### `notifications` — Notifications
 
-State: designed, no migration yet. The text is built from the template when shown, so no health detail is stored here.
+State: in the code today, changes designed. The text is built from the template when shown, so no health detail is stored here.
 
 | Column         | Type           | Nullable | Reference / rule                                                          |
 | -------------- | -------------- | -------- | ------------------------------------------------------------------------- |
-| `user_id`      | `uuid`         | No       | FK → `users.id`                                                           |
+| `user_id`      | `uuid`         | No       | FK → `users.id`; Changes from bigint                                      |
 | `category`     | `varchar(16)`  | No       | Allowed: `appointments`, `results`, `billing`, `care`, `security`, `news` |
 | `template_key` | `varchar(100)` | No       | —                                                                         |
 | `subject_type` | `varchar(64)`  | Yes      | —                                                                         |

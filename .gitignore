@@ -39,3 +39,4 @@ test-results/
 /docs/page-contracts/
 /docs/enterprise-registry/
 .claude/launch.json
+backend-api-plan.md

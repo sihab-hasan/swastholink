@@ -6,12 +6,16 @@ namespace App\Modules\CareDelivery\Appointments\Controllers;
 
 use App\Modules\CareDelivery\Appointments\Services\ProviderCare;
 use App\Modules\CareDelivery\Scheduling\Services\ScheduleService;
+use App\Modules\SharedServices\Notifications\Enums\NotificationTemplate;
+use App\Modules\SharedServices\Notifications\Services\NotificationService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
 
 final class AppointmentController
 {
+    public function __construct(private NotificationService $notifications) {}
+
     public function index(Request $request, ProviderCare $care, ?string $id = null): JsonResponse
     {
         $data = $request->validate(['status' => 'sometimes|in:pending,confirmed,cancelled', 'upcoming' => 'sometimes|boolean',
@@ -35,6 +39,7 @@ final class AppointmentController
         $care->patients->visibleTo($request->user(), $care->workspace)->findOrFail($patient);
         $schedule = $this->reserve($request, $care, $schedules, $patient);
         $id = $care->create('appointments', ['patient_id' => $patient, 'schedule_id' => $schedule]);
+        $this->notifications->toPatient($patient, NotificationTemplate::AppointmentBooked, 'appointment', $id);
 
         return $care->respond($care->appointments(), $id, 201);
     }
@@ -52,6 +57,11 @@ final class AppointmentController
             $care->change('appointments', $id, $changes);
             $schedules->release($care, $row->schedule_id);
         }
+        $this->notifications->toPatient($row->patient_id, match ($action) {
+            'confirm' => NotificationTemplate::AppointmentConfirmed,
+            'cancel' => NotificationTemplate::AppointmentCancelled,
+            default => NotificationTemplate::AppointmentRescheduled,
+        }, 'appointment', $id);
 
         return $care->respond($care->appointments(), $id);
     }

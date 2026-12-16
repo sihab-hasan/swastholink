@@ -15675,7 +15675,7 @@
         "column": "user_id",
         "type": "uuid",
         "nullable": "No",
-        "rule": "FK → `users.id`"
+        "rule": "FK → `users.id`; Changes from bigint"
       },
       {
         "column": "category",
@@ -15711,7 +15711,7 @@
     "common_columns": ["id", "created_at", "updated_at"],
     "constraints": "Index: (user_id, created_at)",
     "notes": "The text is built from the template when shown, so no health detail is stored here.",
-    "status": "DESIGNED_REQUIRES_MIGRATION_REVIEW"
+    "status": "IMPLEMENTED_CHANGE_DESIGNED"
   },
   {
     "id": "SL-DB-232",

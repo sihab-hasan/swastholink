@@ -1,16 +1,19 @@
 {
   "domain": "SharedServices",
   "module": "Notifications",
-  "publicApiStatus": "planned",
+  "publicApiStatus": "served",
   "existingPhpFiles": [
     "Actions/MarkNotificationRead.php",
     "Controllers/NotificationController.php",
+    "Enums/NotificationCategory.php",
+    "Enums/NotificationTemplate.php",
     "Models/Notification.php",
     "Models/NotificationDelivery.php",
     "Models/OutboxEvent.php",
     "Policies/NotificationPolicy.php",
     "Queries/NotificationQuery.php",
-    "Resources/NotificationResource.php"
+    "Resources/NotificationResource.php",
+    "Services/NotificationService.php"
   ],
   "requiredBeforeActivation": [
     "review implementation and migrations",

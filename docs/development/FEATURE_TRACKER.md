@@ -21,8 +21,8 @@ Nothing is marked Done yet.
 
 | Area                                | Now | Full v1.0 | Left |
 | ----------------------------------- | --- | --------- | ---- |
-| Business API operations served      | 220 | 765       | 545  |
-| Modules with every operation served | 40  | 215       | 175  |
+| Business API operations served      | 223 | 765       | 542  |
+| Modules with every operation served | 41  | 215       | 174  |
 | Page files that exist               | 465 | 465       | 0    |
 | Pages connected to real data        | 75  | 465       | 390  |
 | AI service operations enabled       | 0   | 18        | 18   |
@@ -100,9 +100,9 @@ Do these in order. Tick a line only when it meets the done checklist. A number s
 - [ ] A patient views their consultations. [#49](https://github.com/sihab-hasan/swastholink/issues/49)
 - [ ] A patient views their prescriptions. [#50](https://github.com/sihab-hasan/swastholink/issues/50)
 
-### 8. Notifications (Not started)
+### 8. Notifications (API only)
 
-- [ ] A user sees and reads notifications. [#51](https://github.com/sihab-hasan/swastholink/issues/51)
+- [ ] A user sees and reads notifications. The API and client are built; the pages, a browser check and review remain. [#51](https://github.com/sihab-hasan/swastholink/issues/51)
 - [ ] A user changes notification settings. [#52](https://github.com/sihab-hasan/swastholink/issues/52)
 
 ### 9. AI extraction (Not started, and AI stays off)
@@ -206,9 +206,9 @@ This list covers backend modules and the pages that use them. Group 0 passed a l
 
 ### 8. Notifications
 
-| Number | Feature       | Domain           | API | Status      | Build first |
-| ------ | ------------- | ---------------- | --- | ----------- | ----------- |
-| 8.1    | Notifications | `SharedServices` | 0/3 | Not started | -           |
+| Number | Feature       | Domain           | API | Status   | Build first |
+| ------ | ------------- | ---------------- | --- | -------- | ----------- |
+| 8.1    | Notifications | `SharedServices` | 3/3 | API only | -           |
 
 ### 9. AI extraction: AI stays off until verified
 
