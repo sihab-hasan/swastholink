@@ -1,0 +1,21 @@
+{
+  "domain": "CareDelivery",
+  "module": "FollowUps",
+  "publicApiStatus": "planned",
+  "existingPhpFiles": [
+    "Actions/CreateFollowUp.php",
+    "Controllers/FollowUpController.php",
+    "Models/FollowUp.php",
+    "Policies/FollowUpPolicy.php",
+    "Queries/FollowUpQuery.php",
+    "Requests/StoreFollowUpRequest.php",
+    "Resources/FollowUpResource.php"
+  ],
+  "requiredBeforeActivation": [
+    "review implementation and migrations",
+    "define request and response contracts",
+    "enforce authorization and consent where applicable",
+    "register routes",
+    "integration and negative authorization tests"
+  ]
+}

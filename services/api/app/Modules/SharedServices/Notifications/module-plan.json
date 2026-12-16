@@ -1,0 +1,22 @@
+{
+  "domain": "SharedServices",
+  "module": "Notifications",
+  "publicApiStatus": "planned",
+  "existingPhpFiles": [
+    "Actions/MarkNotificationRead.php",
+    "Controllers/NotificationController.php",
+    "Models/Notification.php",
+    "Models/NotificationDelivery.php",
+    "Models/OutboxEvent.php",
+    "Policies/NotificationPolicy.php",
+    "Queries/NotificationQuery.php",
+    "Resources/NotificationResource.php"
+  ],
+  "requiredBeforeActivation": [
+    "review implementation and migrations",
+    "define request and response contracts",
+    "enforce authorization and consent where applicable",
+    "register routes",
+    "integration and negative authorization tests"
+  ]
+}

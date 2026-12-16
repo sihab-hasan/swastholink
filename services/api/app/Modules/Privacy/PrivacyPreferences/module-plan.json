@@ -1,0 +1,23 @@
+{
+  "domain": "Privacy",
+  "module": "PrivacyPreferences",
+  "publicApiStatus": "planned",
+  "existingPhpFiles": [
+    "Actions/CreatePrivacyPreference.php",
+    "Actions/UpdatePrivacyPreference.php",
+    "Controllers/PrivacyPreferenceController.php",
+    "Models/PrivacyPreference.php",
+    "Policies/PrivacyPreferencePolicy.php",
+    "Queries/PrivacyPreferenceQuery.php",
+    "Requests/StorePrivacyPreferenceRequest.php",
+    "Requests/UpdatePrivacyPreferenceRequest.php",
+    "Resources/PrivacyPreferenceResource.php"
+  ],
+  "requiredBeforeActivation": [
+    "review implementation and migrations",
+    "define request and response contracts",
+    "enforce authorization and consent where applicable",
+    "register routes",
+    "integration and negative authorization tests"
+  ]
+}

@@ -3,13 +3,14 @@
 declare(strict_types=1);
 
 use App\Modules\CareDelivery\Appointments\Controllers\AppointmentController;
+use App\Modules\CareDelivery\Scheduling\Controllers\ScheduleController;
 use Illuminate\Support\Facades\Route;
 
 Route::middleware(['auth:web', 'account.active', 'throttle:api', 'transactional'])->whereUuid('id')->group(function (): void {
-    Route::get('/schedules', [AppointmentController::class, 'schedules']);
-    Route::get('/schedules/{id}', [AppointmentController::class, 'schedules']);
-    Route::post('/schedules', [AppointmentController::class, 'schedule']);
-    Route::patch('/schedules/{id}', [AppointmentController::class, 'updateSchedule']);
+    Route::get('/schedules', [ScheduleController::class, 'index']);
+    Route::get('/schedules/{id}', [ScheduleController::class, 'index']);
+    Route::post('/schedules', [ScheduleController::class, 'store']);
+    Route::patch('/schedules/{id}', [ScheduleController::class, 'update']);
     Route::get('/appointments', [AppointmentController::class, 'index']);
     Route::get('/appointments/{id}', [AppointmentController::class, 'index']);
     Route::post('/appointments', [AppointmentController::class, 'store']);

@@ -1,0 +1,21 @@
+{
+  "domain": "CareDelivery",
+  "module": "CareEpisodes",
+  "publicApiStatus": "planned",
+  "existingPhpFiles": [
+    "Actions/CreateCareEpisode.php",
+    "Controllers/CareEpisodeController.php",
+    "Models/CareEpisode.php",
+    "Policies/CareEpisodePolicy.php",
+    "Queries/CareEpisodeQuery.php",
+    "Requests/StoreCareEpisodeRequest.php",
+    "Resources/CareEpisodeResource.php"
+  ],
+  "requiredBeforeActivation": [
+    "review implementation and migrations",
+    "define request and response contracts",
+    "enforce authorization and consent where applicable",
+    "register routes",
+    "integration and negative authorization tests"
+  ]
+}

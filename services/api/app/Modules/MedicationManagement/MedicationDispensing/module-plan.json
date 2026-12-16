@@ -1,0 +1,21 @@
+{
+  "domain": "MedicationManagement",
+  "module": "MedicationDispensing",
+  "publicApiStatus": "planned",
+  "existingPhpFiles": [
+    "Actions/CreateMedicationDispense.php",
+    "Controllers/MedicationDispenseController.php",
+    "Models/MedicationDispense.php",
+    "Policies/MedicationDispensePolicy.php",
+    "Queries/MedicationDispenseQuery.php",
+    "Requests/StoreMedicationDispenseRequest.php",
+    "Resources/MedicationDispenseResource.php"
+  ],
+  "requiredBeforeActivation": [
+    "review implementation and migrations",
+    "define request and response contracts",
+    "enforce authorization and consent where applicable",
+    "register routes",
+    "integration and negative authorization tests"
+  ]
+}

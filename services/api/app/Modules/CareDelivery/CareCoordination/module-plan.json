@@ -1,0 +1,21 @@
+{
+  "domain": "CareDelivery",
+  "module": "CareCoordination",
+  "publicApiStatus": "planned",
+  "existingPhpFiles": [
+    "Actions/CreateCareCoordinationCase.php",
+    "Controllers/CareCoordinationCaseController.php",
+    "Models/CareCoordinationCase.php",
+    "Policies/CareCoordinationCasePolicy.php",
+    "Queries/CareCoordinationCaseQuery.php",
+    "Requests/StoreCareCoordinationCaseRequest.php",
+    "Resources/CareCoordinationCaseResource.php"
+  ],
+  "requiredBeforeActivation": [
+    "review implementation and migrations",
+    "define request and response contracts",
+    "enforce authorization and consent where applicable",
+    "register routes",
+    "integration and negative authorization tests"
+  ]
+}

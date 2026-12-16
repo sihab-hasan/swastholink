@@ -921,7 +921,7 @@
     "id": "SL-DB-245",
     "domain": "Platform",
     "table": "break_glass_accesses",
-    "module": "AccessManagement",
+    "module": "Authorization",
     "columns": [
       {
         "column": "workspace_id",
@@ -975,7 +975,7 @@
     "id": "SL-DB-246",
     "domain": "Platform",
     "table": "temporary_access_grants",
-    "module": "AccessManagement",
+    "module": "Authorization",
     "columns": [
       {
         "column": "workspace_id",
@@ -1245,7 +1245,7 @@
     "id": "SL-DB-251",
     "domain": "Platform",
     "table": "membership_invitations",
-    "module": "Invitations",
+    "module": "Memberships",
     "columns": [
       {
         "column": "workspace_id",
@@ -1348,6 +1348,48 @@
     "constraints": "Unique (level, code); Check: (level = 'division') = (parent_id IS NULL)",
     "notes": "Divisions, districts and upazilas from the national code list. Used by patients, facilities, coverage and emergency requests.",
     "status": "DESIGNED_REQUIRES_MIGRATION_REVIEW"
+  },
+  {
+    "id": "SL-DB-090",
+    "domain": "Platform",
+    "table": "departments",
+    "module": "Organizations",
+    "columns": [
+      {
+        "column": "organization_id",
+        "type": "uuid",
+        "nullable": "No",
+        "rule": "FK → `organizations.id`"
+      },
+      {
+        "column": "name",
+        "type": "varchar(150)",
+        "nullable": "No",
+        "rule": "—"
+      },
+      {
+        "column": "code",
+        "type": "varchar(32)",
+        "nullable": "No",
+        "rule": "—"
+      },
+      {
+        "column": "status",
+        "type": "varchar(32)",
+        "nullable": "No",
+        "rule": "Allowed: `active`, `inactive`; Default `active`"
+      },
+      {
+        "column": "facility_id",
+        "type": "uuid",
+        "nullable": "Yes",
+        "rule": "FK → `healthcare_facilities.id`; New column"
+      }
+    ],
+    "common_columns": ["id", "created_at", "updated_at"],
+    "constraints": "Unique (organization_id, code); Index: (facility_id)",
+    "notes": "Belongs to an organization and, when known, one facility.",
+    "status": "IMPLEMENTED_CHANGE_DESIGNED"
   },
   {
     "id": "SL-DB-021",
@@ -1851,7 +1893,7 @@
     "id": "SL-DB-029",
     "domain": "HealthcareNetwork",
     "table": "professional_affiliations",
-    "module": "Professionals",
+    "module": "ProfessionalPractice",
     "columns": [
       {
         "column": "professional_id",
@@ -6292,48 +6334,6 @@
     "constraints": "Unique (institution_code); Unique (organization_id); Check: licensed_beds >= 0",
     "notes": "",
     "status": "DESIGNED_REQUIRES_MIGRATION_REVIEW"
-  },
-  {
-    "id": "SL-DB-090",
-    "domain": "HealthcareOperations",
-    "table": "departments",
-    "module": "DepartmentManagement",
-    "columns": [
-      {
-        "column": "organization_id",
-        "type": "uuid",
-        "nullable": "No",
-        "rule": "FK → `organizations.id`"
-      },
-      {
-        "column": "name",
-        "type": "varchar(150)",
-        "nullable": "No",
-        "rule": "—"
-      },
-      {
-        "column": "code",
-        "type": "varchar(32)",
-        "nullable": "No",
-        "rule": "—"
-      },
-      {
-        "column": "status",
-        "type": "varchar(32)",
-        "nullable": "No",
-        "rule": "Allowed: `active`, `inactive`; Default `active`"
-      },
-      {
-        "column": "facility_id",
-        "type": "uuid",
-        "nullable": "Yes",
-        "rule": "FK → `healthcare_facilities.id`; New column"
-      }
-    ],
-    "common_columns": ["id", "created_at", "updated_at"],
-    "constraints": "Unique (organization_id, code); Index: (facility_id)",
-    "notes": "Belongs to an organization and, when known, one facility.",
-    "status": "IMPLEMENTED_CHANGE_DESIGNED"
   },
   {
     "id": "SL-DB-091",

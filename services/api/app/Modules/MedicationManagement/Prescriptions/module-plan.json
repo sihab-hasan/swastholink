@@ -1,7 +1,7 @@
 {
   "domain": "MedicationManagement",
   "module": "Prescriptions",
-  "publicApiStatus": "planned",
+  "publicApiStatus": "served",
   "existingPhpFiles": [
     "Actions/AmendPrescription.php",
     "Actions/CreatePrescription.php",

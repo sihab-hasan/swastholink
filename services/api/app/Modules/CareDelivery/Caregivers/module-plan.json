@@ -1,0 +1,19 @@
+{
+  "domain": "CareDelivery",
+  "module": "Caregivers",
+  "publicApiStatus": "planned",
+  "existingPhpFiles": [
+    "Controllers/CaregiverAssignmentController.php",
+    "Models/CaregiverAssignment.php",
+    "Policies/CaregiverAssignmentPolicy.php",
+    "Queries/CaregiverAssignmentQuery.php",
+    "Resources/CaregiverAssignmentResource.php"
+  ],
+  "requiredBeforeActivation": [
+    "review implementation and migrations",
+    "define request and response contracts",
+    "enforce authorization and consent where applicable",
+    "register routes",
+    "integration and negative authorization tests"
+  ]
+}

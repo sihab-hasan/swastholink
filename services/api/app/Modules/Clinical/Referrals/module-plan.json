@@ -1,0 +1,21 @@
+{
+  "domain": "Clinical",
+  "module": "Referrals",
+  "publicApiStatus": "planned",
+  "existingPhpFiles": [
+    "Actions/CreateReferral.php",
+    "Controllers/ReferralController.php",
+    "Models/Referral.php",
+    "Policies/ReferralPolicy.php",
+    "Queries/ReferralQuery.php",
+    "Requests/StoreReferralRequest.php",
+    "Resources/ReferralResource.php"
+  ],
+  "requiredBeforeActivation": [
+    "review implementation and migrations",
+    "define request and response contracts",
+    "enforce authorization and consent where applicable",
+    "register routes",
+    "integration and negative authorization tests"
+  ]
+}
