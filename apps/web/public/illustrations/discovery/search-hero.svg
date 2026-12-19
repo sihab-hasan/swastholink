@@ -1,0 +1,80 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" width="640" height="500" viewBox="0 0 640 500" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="100" y1="40" x2="540" y2="450" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#E6F9EF"/>
+      <stop offset="1" stop-color="#D1F0E6"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="290" y1="120" x2="440" y2="280" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#D9F2E8"/>
+    </linearGradient>
+    <filter id="shadow" x="120" y="65" width="420" height="400" filterUnits="userSpaceOnUse">
+      <feGaussianBlur stdDeviation="16"/>
+    </filter>
+  </defs>
+
+  <circle cx="320" cy="250" r="205" fill="url(#bg)"/>
+  <circle cx="320" cy="250" r="165" stroke="#A9E1CA" stroke-width="2" stroke-dasharray="7 10"/>
+  <circle cx="320" cy="250" r="125" fill="#C3EBDC" opacity=".5"/>
+
+  <g filter="url(#shadow)" opacity=".18">
+    <rect x="180" y="100" width="290" height="300" rx="30" fill="#075D51"/>
+  </g>
+
+  <rect x="175" y="90" width="290" height="310" rx="28" fill="white" stroke="#CBE8D9" stroke-width="2"/>
+
+  <rect x="200" y="115" width="240" height="62" rx="15" fill="#EAF7EF"/>
+  <circle cx="230" cy="146" r="15" fill="#CDEEDD"/>
+  <path d="M230 137V155M221 146H239" stroke="#087E70" stroke-width="4" stroke-linecap="round"/>
+  <rect x="258" y="139" width="140" height="6" rx="3" fill="#8BBBA7"/>
+  <rect x="258" y="151" width="95" height="5" rx="2.5" fill="#C0D9CC"/>
+
+  <g>
+    <rect x="200" y="194" width="240" height="54" rx="13" fill="#F8FCF9" stroke="#E0EEE5"/>
+    <circle cx="228" cy="221" r="17" fill="#E1F5E9"/>
+    <path d="M228 210V232M217 221H239" stroke="#0A927D" stroke-width="3.5" stroke-linecap="round"/>
+    <rect x="257" y="214" width="116" height="6" rx="3" fill="#52796A"/>
+    <rect x="257" y="226" width="82" height="5" rx="2.5" fill="#C4D8CC"/>
+    <circle cx="414" cy="221" r="9" fill="#DDF4E7"/>
+    <path d="M410 221L413 224L419 217" stroke="#087E70" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <g>
+    <rect x="200" y="261" width="240" height="54" rx="13" fill="#F8FCF9" stroke="#E0EEE5"/>
+    <circle cx="228" cy="288" r="17" fill="#E8EEFF"/>
+    <path d="M218 288C218 282 224 279 228 285C232 279 238 282 238 288C238 295 228 301 228 301C228 301 218 295 218 288Z" fill="#7892D5"/>
+    <rect x="257" y="281" width="116" height="6" rx="3" fill="#52796A"/>
+    <rect x="257" y="293" width="82" height="5" rx="2.5" fill="#C4D8CC"/>
+    <circle cx="414" cy="288" r="9" fill="#DDF4E7"/>
+    <path d="M410 288L413 291L419 284" stroke="#087E70" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <g>
+    <rect x="200" y="328" width="240" height="48" rx="13" fill="#F8FCF9" stroke="#E0EEE5"/>
+    <circle cx="228" cy="352" r="15" fill="#FFF2DB"/>
+    <path d="M228 343V361M219 352H237" stroke="#D39B3D" stroke-width="3" stroke-linecap="round"/>
+    <rect x="257" y="347" width="116" height="6" rx="3" fill="#52796A"/>
+    <rect x="257" y="359" width="82" height="5" rx="2.5" fill="#C4D8CC"/>
+  </g>
+
+  <!-- magnifying glass -->
+  <circle cx="390" cy="150" r="72" fill="#0B927E" fill-opacity=".12"/>
+  <circle cx="390" cy="150" r="55" fill="url(#glass)" stroke="#0A927D" stroke-width="12"/>
+  <circle cx="390" cy="150" r="39" fill="#FFFFFF" fill-opacity=".7"/>
+  <path d="M428 190L482 244" stroke="#087E70" stroke-width="23" stroke-linecap="round"/>
+  <path d="M428 190L482 244" stroke="#B7EBD2" stroke-width="12" stroke-linecap="round"/>
+  <path d="M390 130V170M370 150H410" stroke="#0A927D" stroke-width="8" stroke-linecap="round"/>
+
+  <!-- floating healthcare symbols -->
+  <circle cx="135" cy="160" r="28" fill="white"/>
+  <path d="M135 145V175M120 160H150" stroke="#0A927D" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="508" cy="322" r="25" fill="white"/>
+  <path d="M496 322H520M508 310V334" stroke="#0A927D" stroke-width="5" stroke-linecap="round"/>
+  <path d="M150 320C150 306 168 301 179 316C190 301 208 306 208 320C208 337 179 350 179 350C179 350 150 337 150 320Z" fill="#F28C9A"/>
+  <path d="M160 323H170L176 313L183 332L190 322H199" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <circle cx="115" cy="90" r="6" fill="#0B9A82"/>
+  <circle cx="525" cy="145" r="7" fill="#F1C66E"/>
+  <circle cx="485" cy="410" r="5" fill="#0B9A82"/>
+  <circle cx="125" cy="400" r="5" fill="#F1C66E"/>
+</svg>
