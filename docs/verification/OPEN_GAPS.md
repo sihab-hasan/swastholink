@@ -27,6 +27,16 @@ Page records with nonempty literal read suggestions: 200/465. Explicit endpoint 
 - 345 `PLANNED:` files remain. None is imported by live code; they stay until a module needs that job.
 - The PENDING_CONTRACT_REVIEW operations were built on the owner's instruction to build everything; their contracts still need owner review.
 
+## Patient portal, 19 December 2026
+
+- The portal changes of 19 December pass typecheck, lint and the portal tests, but have not been opened in a browser or run against a live API, and the Laravel suite has not run on the two backend changes.
+- `packages/ui` typecheck fails in `bento.tsx`: `BentoTile` passes `variant` to `Card`, which has no `variant` prop.
+- Joining a video visit records the join, but no video provider is connected, so no call window opens yet.
+- Diagnostic orders are readable only by providers, so the patient's Diagnostic tests page lists laboratory work instead.
+- The vitals trend reads the newest 50 observations; older readings are listed but not charted.
+- Patients now mark their own doses taken, skipped or missed (owner's decision, 19 December 2026); others still need the patient's care-management consent. No Laravel test covers the patient path yet.
+- Charts on payments, medications, vitals and the imaging and document chips are built from one page of the list (at most 50 rows); there is no summary endpoint besides the patient dashboard.
+
 ## Operations missing from the registry
 
 Found on 2026-12-16 by comparing the operation registry with the data dictionary. The owner approved the missing operations on 2026-12-17 ([DO-03](../architecture/ARCHITECTURE_DECISIONS.md#delivery-order-decision)), and they are now in the registry as SL-API-838 to 1069. Most change a status; the others fill a table that nothing could fill.
