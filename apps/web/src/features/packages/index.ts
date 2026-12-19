@@ -1,3 +1,4 @@
 export { PackageCard } from "./components/package-card"
 export { PackageDetails, packageMetadata } from "./components/package-details"
 export { PackageList } from "./components/package-list"
+export { PackagesPage } from "./components/packages-page"
