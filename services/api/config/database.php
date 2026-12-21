@@ -1,6 +1,7 @@
 <?php
 
 use Illuminate\Support\Str;
+use PDO;
 use Pdo\Mysql;
 
 return [
@@ -99,6 +100,13 @@ return [
             'sslmode' => env('DB_SSLMODE', 'prefer'),
             'sslrootcert' => env('DB_SSLROOTCERT') ?: null,
             'timezone' => 'UTC',
+            'keepalives' => 1,
+            'keepalives_idle' => 30,
+            'keepalives_interval' => 10,
+            'keepalives_count' => 3,
+            'options' => filter_var(env('DB_PERSISTENT', false), FILTER_VALIDATE_BOOLEAN) ? [
+                PDO::ATTR_PERSISTENT => true,
+            ] : [],
             'server_options' => [
                 'statement_timeout' => '5s',
                 'lock_timeout' => '1s',

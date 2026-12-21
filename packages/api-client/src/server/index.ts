@@ -16,6 +16,6 @@ export function createServerClient(
     baseUrl: parseApplicationOrigin(origin, options.requireHttps ?? false),
     credentials: "omit",
     allowMutations: options.allowMutations ?? false,
-    timeoutMs: options.timeoutMs ?? 3000,
+    timeoutMs: options.timeoutMs ?? 25000,
   })
 }

@@ -117,7 +117,7 @@ export function createTransport(config: ApiClientConfig): Transport {
     const timeoutSignal = AbortSignal.timeout(
       options.timeoutMs ??
         config.timeoutMs ??
-        (path.startsWith("/api/v1/intelligence/") ? 30000 : 15000)
+        (path.startsWith("/api/v1/intelligence/") ? 45000 : 30000)
     )
     const signal = options.signal
       ? AbortSignal.any([options.signal, timeoutSignal])

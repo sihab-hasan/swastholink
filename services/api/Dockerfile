@@ -26,7 +26,7 @@ RUN mkdir -p bootstrap/cache storage/app/private storage/framework/cache/data st
 COPY services/api/docker/php-fpm.conf /usr/local/etc/php-fpm.d/zz-swastholink.conf
 COPY services/api/docker/php.ini /usr/local/etc/php/conf.d/zz-swastholink.ini
 
-ENV PORT=8000 PGCONNECT_TIMEOUT=2
+ENV PORT=8000 PGCONNECT_TIMEOUT=15
 HEALTHCHECK --interval=15s --timeout=3s --retries=5 --start-period=20s \
   CMD php -r '$body = @file_get_contents("http://127.0.0.1:" . (getenv("PORT") ?: "8000") . "/api/health/live"); exit($body === false ? 1 : 0);'
 
