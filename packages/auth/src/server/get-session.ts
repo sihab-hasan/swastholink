@@ -38,7 +38,7 @@ export async function getSession(
       },
       cache: "no-store",
       redirect: "error",
-      signal: AbortSignal.timeout(options.timeoutMs ?? 3000),
+      signal: AbortSignal.timeout(options.timeoutMs ?? 25000),
     })
 
     if (response.status === 401 || response.status === 403) return null
