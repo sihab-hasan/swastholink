@@ -15,6 +15,8 @@ RUN pecl install redis-6.3.0 && docker-php-ext-enable redis
 
 WORKDIR /app
 COPY services/api/ .
+COPY docs/api/openapi/business.inventory.openapi.json resources/api-reference/laravel.json
+COPY services/ai/openapi.json resources/api-reference/ai.json
 COPY --from=vendor /app/vendor ./vendor
 
 RUN mkdir -p bootstrap/cache storage/app/private storage/framework/cache/data storage/framework/sessions storage/framework/views storage/logs \
