@@ -25,6 +25,8 @@ For synthetic upload testing, use PHP `upload_max_filesize=10M` and `post_max_si
 
 For the supplied Neon branch use the direct endpoint for `production` / `Primary`, database `neondb` and runtime role `swastholink_api`. `neondb_owner` is migration-only. Render supplies the database and runtime role defaults; actual endpoint and runtime password are required secrets. See [Neon setup steps](DEPLOYMENT_GUIDE.md#1-neon-and-restricted-database-access). Do not add a branch variable: the endpoint identifies the branch. Local database defaults and isolated CI are unchanged.
 
+The root `neon.ts` declares Postgres only. On an isolated synthetic project, `neon config plan` previews the linked branch and `neon deploy` refreshes the ignored root environment file. Use the hostname from `DATABASE_URL_UNPOOLED` for Laravel's `DB_HOST`. Set the intended database and the restricted role and password explicitly in `services/api/.env` or Render. Keep the CLI-provided connection URLs private. They may use the migration owner's role, and the pooled URL is incompatible with Laravel's PostgreSQL startup settings. The Next.js apps reach Postgres through Laravel's HTTP API.
+
 ## FastAPI
 
 Current `AI_ENV`, `AI_MODE`, `AI_SERVICE_TOKEN`, timeouts, concurrency and `RELEASE_SHA` follow the actual Settings model. Production AI remains disabled. Do not add misleading active database or model env variables before a locked driver and actual model adapter are wired. The pgvector adapter accepts a DB-API connection, not a public request; a separate least-privilege role, verified TLS connection and explicit document-version authorization are required. See [AI architecture](../integrations/AI_ARCHITECTURE.md).
