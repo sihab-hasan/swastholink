@@ -156,6 +156,8 @@ FastAPI serves [Swagger UI](http://127.0.0.1:8001/docs) and its [OpenAPI schema]
 
 The hosted Laravel API serves public Swagger UI at `/api/docs` and its [public OpenAPI specification](services/api/resources/public.openapi.json) at `/api/openapi.json`. This specification covers the four public health routes. It is shipped with Laravel and the Web app forwards it through the existing `/api/*` rewrite.
 
+Platform administrators can sign in to the Account app and then open `/api/docs/admin/laravel` or `/api/docs/admin/ai` on the same browser origin. These read-only references list registered Laravel API routes and the checked FastAPI schema, including operations available only in synthetic mode. The JSON files under each reference have the same access restriction as the UI.
+
 ### Optional: run backend services in Docker
 
 If teammates want identical PHP 8.5, Python 3.14, PostgreSQL (`pgvector`), and Mailpit versions without installing them locally, run the backend services with Docker while keeping the frontend apps (`pnpm dev`) native:

@@ -1,6 +1,7 @@
 <?php
 
 use App\Modules\ContentManagement\Media\Controllers\MediaAssetController;
+use App\Modules\Platform\Authorization\Controllers\ApiReferenceController;
 use App\Modules\SharedServices\DocumentManagement\Controllers\DocumentController;
 use App\Modules\SharedServices\DocumentManagement\Controllers\DocumentDownloadController;
 use App\Modules\SharedServices\DocumentManagement\Controllers\DocumentUploadController;
@@ -11,6 +12,13 @@ Route::get('/', function () {
         'service' => 'swastholink-api',
         'status' => 'ok',
     ]);
+});
+
+Route::middleware(['auth:web', 'account.active'])->prefix('api/docs/admin')->group(function (): void {
+    Route::get('/{service}', [ApiReferenceController::class, 'show'])
+        ->whereIn('service', ['laravel', 'ai'])->name('docs.admin.swagger');
+    Route::get('/{service}/openapi.json', [ApiReferenceController::class, 'schema'])
+        ->whereIn('service', ['laravel', 'ai'])->name('docs.admin.openapi');
 });
 
 Route::prefix('api/v1')->group(function (): void {
